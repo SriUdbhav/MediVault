@@ -20,6 +20,10 @@ import {
   displayName,
 } from "../../anatomy-engine/content";
 
+import {
+  mapBodyRegionsToMeshes,
+} from "../../anatomy-engine/regionMapping";
+
 import "./BodyMap.css";
 
 const LAYERS = [
@@ -44,74 +48,13 @@ const COLORS = {
   organ: "#a75b4e",
 };
 
-const PROBLEM_COLOR = "#ff2020";
+const PROBLEM_COLOR = "#ff0808";
+const PROBLEM_EMISSIVE = "#ff0000";
 
-function normalizeName(value) {
-  return String(value || "")
+const normalizeMeshName = (value = "") =>
+  String(value)
     .toLowerCase()
-    .replace(/[_\-.]/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-function getRegionNames(region) {
-  if (typeof region === "string") {
-    return [region];
-  }
-
-  if (!region || typeof region !== "object") {
-    return [];
-  }
-
-  const values = [
-    region.match,
-    region.matches,
-    region.region,
-    region.bodyPart,
-    region.name,
-    region.medical,
-    region.common,
-    region.anatomicalName,
-    region.aliases,
-    region.keywords,
-  ];
-
-  return values
-    .flat(Infinity)
-    .filter((value) => typeof value === "string" && value.trim());
-}
-
-function isMeshAffected(mesh, highlightedRegions, layerName) {
-  if (!Array.isArray(highlightedRegions)) return false;
-
-  const meshName = normalizeName(
-    mesh.userData?.zname || mesh.name
-  );
-
-  const meshLayer = mesh.userData?.layer || layerName;
-
-  return highlightedRegions.some((region) => {
-    if (
-      region &&
-      typeof region === "object" &&
-      region.layer &&
-      region.layer !== meshLayer
-    ) {
-      return false;
-    }
-
-    const names = getRegionNames(region).map(normalizeName);
-
-    return names.some((targetName) => {
-      if (!targetName) return false;
-
-      return (
-        meshName === targetName ||
-        meshName.includes(targetName)
-      );
-    });
-  });
-}
+    .replace(/[^a-z0-9]/g, "");
 
 function createProblemMaterial(originalMaterial) {
   const createOne = (material) => {
@@ -124,8 +67,20 @@ function createProblemMaterial(originalMaterial) {
     }
 
     if (highlighted.emissive) {
-      highlighted.emissive.set("#8b0000");
-      highlighted.emissiveIntensity = 0.65;
+      highlighted.emissive.set(PROBLEM_EMISSIVE);
+      highlighted.emissiveIntensity = 2.5;
+    }
+
+    highlighted.toneMapped = false;
+    highlighted.transparent = false;
+    highlighted.opacity = 1;
+
+    if ("roughness" in highlighted) {
+      highlighted.roughness = 0.45;
+    }
+
+    if ("metalness" in highlighted) {
+      highlighted.metalness = 0;
     }
 
     highlighted.needsUpdate = true;
@@ -222,7 +177,7 @@ function shortText(value, fallback, maxLength = 85) {
 function AnatomyLayer({
   layer,
   onSelect,
-  highlightedRegions,
+  highlightedMeshNames,
 }) {
   const { scene } = useGLTF(
     layer.file,
@@ -233,6 +188,14 @@ function AnatomyLayer({
       draco.setDecoderPath("/draco/");
       loader.setDRACOLoader(draco);
     }
+  );
+  console.log("[TEST] AnatomyLayer loaded:", layer.name);
+  const normalizedHighlightedNames = useMemo(
+    () =>
+      new Set(
+        [...highlightedMeshNames].map(normalizeMeshName)
+      ),
+    [highlightedMeshNames]
   );
 
   const model = useMemo(() => {
@@ -247,21 +210,33 @@ function AnatomyLayer({
           ? object.userData
           : object.parent?.userData || {};
 
-      const name = metadata.zname || object.name || "Anatomical structure";
+      const name =
+        metadata.zname || object.name || "Anatomical structure";
 
       const originalMaterial = Array.isArray(object.material)
         ? object.material[0]
         : object.material;
 
-      const materialName = metadata.zmat || originalMaterial?.name || "";
+      const materialName =
+        metadata.zmat || originalMaterial?.name || "";
 
       if (REPRODUCTIVE.test(name)) {
         object.visible = false;
         return;
       }
 
-      const color = getAnatomyColor(layer.name, materialName, name);
-      const tissue = getTissue(layer.name, materialName, name);
+      const color = getAnatomyColor(
+        layer.name,
+        materialName,
+        name
+      );
+
+      const tissue = getTissue(
+        layer.name,
+        materialName,
+        name
+      );
+
       const key = `${color}-${tissue}`;
 
       if (!materialCache.has(key)) {
@@ -276,7 +251,10 @@ function AnatomyLayer({
         materialCache.set(key, material);
       }
 
-      if (USES_FIBRE.has(tissue) && !object.geometry.attributes.aFiber) {
+      if (
+        USES_FIBRE.has(tissue) &&
+        !object.geometry.attributes.aFiber
+      ) {
         addFiberAttribute(object.geometry);
       }
 
@@ -289,7 +267,6 @@ function AnatomyLayer({
         layer: layer.name,
       };
 
-      // Preserve the original appearance for highlighting and clearing.
       object.userData.baseMaterial = object.material;
       object.userData.problemMaterial = null;
 
@@ -301,30 +278,69 @@ function AnatomyLayer({
     return clone;
   }, [scene, layer.name]);
 
-  // Highlight only the actual meshes matching the affected regions.
   useEffect(() => {
-    model.traverse((object) => {
-      if (!object.isMesh || !object.userData?.baseMaterial) return;
+    const matchedMeshes = [];
+    const availableMeshes = [];
 
-      const affected = isMeshAffected(
-        object,
-        highlightedRegions,
-        layer.name
-      );
+    model.traverse((object) => {
+      if (!object.isMesh || !object.userData?.baseMaterial) {
+        return;
+      }
+
+      const meshName =
+        object.userData.zname || object.name;
+
+      const normalizedName = normalizeMeshName(meshName);
+
+      const affected =
+        normalizedHighlightedNames.has(normalizedName);
+
+      if (layer.name === "skeleton") {
+        availableMeshes.push({
+          objectName: object.name,
+          zname: object.userData.zname,
+          matched: affected,
+        });
+      }
 
       if (affected) {
         if (!object.userData.problemMaterial) {
-          object.userData.problemMaterial = createProblemMaterial(
-            object.userData.baseMaterial
-          );
+          object.userData.problemMaterial =
+            createProblemMaterial(
+              object.userData.baseMaterial
+            );
         }
 
         object.material = object.userData.problemMaterial;
+
+        matchedMeshes.push(meshName);
       } else {
         object.material = object.userData.baseMaterial;
       }
     });
-  }, [model, highlightedRegions, layer.name]);
+
+    if (layer.name === "skeleton") {
+      console.log(
+        "[MediVault] SKELETON MESHES:",
+        availableMeshes
+      );
+
+      console.log(
+        "[MediVault] MATCHED RED MESHES:",
+        matchedMeshes
+      );
+
+      console.log(
+        "[MediVault] EXPECTED MESHES:",
+        [...highlightedMeshNames]
+      );
+    }
+  }, [
+    model,
+    layer.name,
+    highlightedMeshNames,
+    normalizedHighlightedNames,
+  ]);
 
   return (
     <primitive
@@ -334,15 +350,24 @@ function AnatomyLayer({
         event.stopPropagation();
 
         const object = event.object;
-        const name = object.userData?.zname || object.name;
-        const selectedLayer = object.userData?.layer || layer.name;
+
+        const name =
+          object.userData?.zname || object.name;
+
+        const selectedLayer =
+          object.userData?.layer || layer.name;
 
         if (!name || REPRODUCTIVE.test(name)) return;
 
         const entry = entryFor(name, selectedLayer);
 
         const part = {
-          name: displayName(name, "medical", true, selectedLayer),
+          name: displayName(
+            name,
+            "medical",
+            true,
+            selectedLayer
+          ),
           layer: selectedLayer,
           summary: shortText(
             entry?.summary,
@@ -367,7 +392,7 @@ function AnatomyLayer({
 
 function AnatomyScene({
   onSelect,
-  highlightedRegions,
+  highlightedMeshNames,
 }) {
   return (
     <Center>
@@ -377,7 +402,7 @@ function AnatomyScene({
             key={layer.name}
             layer={layer}
             onSelect={onSelect}
-            highlightedRegions={highlightedRegions}
+            highlightedMeshNames={highlightedMeshNames}
           />
         ))}
       </group>
@@ -391,6 +416,28 @@ export default function HumanBody3D({
 }) {
   const [selected, setSelected] = useState(null);
 
+  const highlightedMeshNames = useMemo(() => {
+    const regions = Array.isArray(highlightedRegions)
+      ? highlightedRegions
+      : [];
+
+    return new Set(
+      mapBodyRegionsToMeshes(regions)
+    );
+  }, [highlightedRegions]);
+
+  useEffect(() => {
+    console.log(
+      "[MediVault] BODY REGIONS:",
+      highlightedRegions
+    );
+
+    console.log(
+      "[MediVault] HIGHLIGHTED MESHES:",
+      [...highlightedMeshNames]
+    );
+  }, [highlightedRegions, highlightedMeshNames]);
+
   const handleSelect = (part) => {
     setSelected(part);
     onSelectRegion?.(part);
@@ -402,21 +449,42 @@ export default function HumanBody3D({
         <Canvas
           camera={{ position: [0, 0, 4], fov: 35 }}
           dpr={[1, 1.5]}
-          gl={{ antialias: true, alpha: false }}
+          gl={{
+            antialias: true,
+            alpha: false,
+          }}
         >
-          <color attach="background" args={["#f1f4f8"]} />
+          <color
+            attach="background"
+            args={["#f1f4f8"]}
+          />
 
           <ambientLight intensity={1.1} />
-          <hemisphereLight args={["#ffffff", "#a99a89", 1.2]} />
 
-          <directionalLight position={[3, 5, 5]} intensity={2} />
-          <directionalLight position={[-4, 2, 3]} intensity={1} />
+          <hemisphereLight
+            args={["#ffffff", "#a99a89", 1.2]}
+          />
+
+          <directionalLight
+            position={[3, 5, 5]}
+            intensity={2}
+          />
+
+          <directionalLight
+            position={[-4, 2, 3]}
+            intensity={1}
+          />
 
           <Suspense fallback={null}>
-            <Bounds fit clip observe margin={1.15}>
+            <Bounds
+              fit
+              clip
+              observe
+              margin={1.15}
+            >
               <AnatomyScene
                 onSelect={handleSelect}
-                highlightedRegions={highlightedRegions}
+                highlightedMeshNames={highlightedMeshNames}
               />
             </Bounds>
           </Suspense>
@@ -443,13 +511,24 @@ export default function HumanBody3D({
 
       {selected && (
         <div className="anatomy-selected-preview">
-          <span className="selected-label">SELECTED STRUCTURE</span>
+          <span className="selected-label">
+            SELECTED STRUCTURE
+          </span>
+
           <h4>{selected.name}</h4>
 
           <ul>
-            <li><strong>System:</strong> {selected.category}</li>
-            <li><strong>Location:</strong> {selected.location}</li>
-            <li><strong>Function:</strong> {selected.function}</li>
+            <li>
+              <strong>System:</strong> {selected.category}
+            </li>
+
+            <li>
+              <strong>Location:</strong> {selected.location}
+            </li>
+
+            <li>
+              <strong>Function:</strong> {selected.function}
+            </li>
           </ul>
         </div>
       )}

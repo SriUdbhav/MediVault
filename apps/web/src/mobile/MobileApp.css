@@ -1,0 +1,15 @@
+
+
+.medivault-mobile {
+  display: block;
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+
+@media (min-width: 769px) {
+  .medivault-mobile {
+    display: none;
+  }
+}

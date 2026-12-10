@@ -1,0 +1,177 @@
+
+/* =========================================
+   MEDIVAULT — FLOATING MOBILE NAVIGATION
+   7 ITEMS | SINGLE ROW | COMPACT PILL
+========================================= */
+
+.mv-bottom-nav {
+  position: fixed;
+  z-index: 1000;
+  left: 50%;
+  bottom: calc(6px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+
+  width: calc(100% - 20px);
+  max-width: 560px;
+  min-height: 66px;
+
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-auto-flow: column;
+  align-items: center;
+
+  gap: 1px;
+  padding: 6px 5px;
+
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid #e8edf4;
+  border-radius: 22px;
+
+  box-shadow: 0 10px 35px rgba(22, 43, 70, 0.12);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.mv-nav-item {
+  min-width: 0;
+  width: 100%;
+  min-height: 52px;
+  padding: 3px 0;
+
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+
+  color: #8491a3;
+  text-decoration: none;
+  border-radius: 13px;
+
+  white-space: nowrap;
+  overflow: hidden;
+  box-sizing: border-box;
+
+  transition: background 180ms ease, color 180ms ease;
+}
+
+.mv-nav-icon {
+  width: 100%;
+  height: 22px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mv-nav-icon svg {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+}
+
+.mv-nav-label {
+  display: block;
+  max-width: 100%;
+
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.2px;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip;
+}
+
+.mv-nav-item.is-active {
+  color: #0879c9;
+  background: #edf6fd;
+}
+
+.mv-nav-item.is-active .mv-nav-icon {
+  transform: translateY(-1px);
+}
+
+.mv-nav-item:active {
+  transform: scale(0.95);
+}
+
+/* =========================================
+   DARK THEME
+========================================= */
+
+.mobile-layout[data-theme="dark"] .mv-bottom-nav {
+  background: rgba(17, 17, 17, 0.97);
+  border-color: #292929;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.45);
+}
+
+.mobile-layout[data-theme="dark"] .mv-nav-item {
+  color: #929292;
+}
+
+.mobile-layout[data-theme="dark"] .mv-nav-item.is-active {
+  color: #69bafa;
+  background: #192b3b;
+}
+
+/* =========================================
+   SMALL PHONES
+========================================= */
+
+@media (max-width: 380px) {
+  .mv-bottom-nav {
+    width: calc(100% - 12px);
+    min-height: 62px;
+    padding: 5px 3px;
+    gap: 0;
+    border-radius: 19px;
+  }
+
+  .mv-nav-item {
+    min-height: 50px;
+    gap: 3px;
+    border-radius: 11px;
+  }
+
+  .mv-nav-icon {
+    height: 20px;
+  }
+
+  .mv-nav-icon svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .mv-nav-label {
+    font-size: 8px;
+    letter-spacing: -0.35px;
+  }
+}
+
+/* =========================================
+   VERY NARROW PHONES
+========================================= */
+
+@media (max-width: 340px) {
+  .mv-bottom-nav {
+    width: calc(100% - 8px);
+    padding-inline: 2px;
+  }
+
+  .mv-nav-icon svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .mv-nav-label {
+    font-size: 7px;
+    letter-spacing: -0.4px;
+  }
+}

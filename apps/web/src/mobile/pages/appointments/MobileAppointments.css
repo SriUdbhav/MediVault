@@ -1,0 +1,1012 @@
+
+/* =========================================
+   MEDIVAULT — APPOINTMENTS
+   Professional compact mobile experience
+   Floating navigation overlap fix
+========================================= */
+
+.medivault-mobile .mobile-appointments {
+  --ma-primary: var(--mv-primary, #0879c9);
+  --ma-text: var(--mv-text, #172b4d);
+  --ma-heading: var(--mv-heading, #14243b);
+  --ma-muted: var(--mv-muted, #8290a4);
+  --ma-border: var(--mv-border, #e8eef7);
+  --ma-surface: var(--mv-surface, #ffffff);
+  --ma-input: var(--mv-input, #f7faff);
+  --ma-bg: var(--mv-bg, #f5f8fc);
+
+  width: 100%;
+  min-height: 100vh;
+  padding: 20px 14px calc(120px + env(safe-area-inset-bottom));
+  overflow-x: clip;
+  color: var(--ma-text);
+  background: var(--ma-bg);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.medivault-mobile .mobile-appointments,
+.medivault-mobile .mobile-appointments * {
+  box-sizing: border-box;
+}
+
+/* HEADER */
+
+.medivault-mobile .ma-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 19px;
+}
+
+.medivault-mobile .ma-header-copy {
+  min-width: 0;
+}
+
+.medivault-mobile .ma-eyebrow {
+  display: block;
+  color: var(--ma-primary);
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 1px;
+  line-height: 1.4;
+}
+
+.medivault-mobile .ma-header h1 {
+  margin: 5px 0 4px;
+  color: var(--ma-heading);
+  font-size: 22px;
+  font-weight: 750;
+  letter-spacing: -0.55px;
+  line-height: 1.25;
+}
+
+.medivault-mobile .ma-header p,
+.medivault-mobile .ma-section-heading p {
+  margin: 0;
+  color: var(--ma-muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.medivault-mobile .ma-add-button {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 37px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--ma-primary);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.medivault-mobile .ma-add-button:active {
+  transform: scale(0.97);
+  opacity: 0.88;
+}
+
+/* ALERTS */
+
+.medivault-mobile .ma-alert {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 11px;
+  margin-bottom: 12px;
+  border-radius: 9px;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.medivault-mobile .ma-alert span {
+  flex: 1;
+  min-width: 0;
+}
+
+.medivault-mobile .ma-alert button {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  padding: 2px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.medivault-mobile .ma-error {
+  border: 1px solid #f1d2d5;
+  background: #fff1f1;
+  color: #a33d48;
+}
+
+.medivault-mobile .ma-success {
+  border: 1px solid #ccebdc;
+  background: #effaf4;
+  color: #24784f;
+}
+
+/* STATISTICS */
+
+.medivault-mobile .ma-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  margin-bottom: 19px;
+}
+
+.medivault-mobile .ma-stat {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 9px;
+  padding: 12px 10px;
+  border: 1px solid var(--ma-border);
+  border-radius: 12px;
+  background: var(--ma-surface);
+  box-shadow: 0 2px 8px rgba(30, 65, 110, 0.025);
+}
+
+.medivault-mobile .ma-stat-icon {
+  display: grid;
+  width: 31px;
+  height: 31px;
+  place-items: center;
+  border-radius: 9px;
+}
+
+.medivault-mobile .ma-stat-icon.blue {
+  background: #edf4ff;
+  color: #2864c5;
+}
+
+.medivault-mobile .ma-stat-icon.orange {
+  background: #fff5e8;
+  color: #c17b26;
+}
+
+.medivault-mobile .ma-stat-icon.green {
+  background: #eaf8f0;
+  color: #27875d;
+}
+
+.medivault-mobile .ma-stat strong,
+.medivault-mobile .ma-stat span {
+  display: block;
+}
+
+.medivault-mobile .ma-stat strong {
+  color: var(--ma-heading);
+  font-size: 19px;
+  font-weight: 750;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.medivault-mobile .ma-stat span {
+  margin-top: 3px;
+  color: var(--ma-muted);
+  font-size: 9px;
+  font-weight: 550;
+  line-height: 1.35;
+}
+
+/* MAIN CONTENT */
+
+.medivault-mobile .ma-content {
+  padding: 15px 12px;
+  border: 1px solid var(--ma-border);
+  border-radius: 14px;
+  background: var(--ma-surface);
+  box-shadow: 0 2px 9px rgba(30, 65, 110, 0.025);
+}
+
+.medivault-mobile .ma-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.medivault-mobile .ma-section-heading h2 {
+  margin: 0 0 4px;
+  color: var(--ma-heading);
+  font-size: 14px;
+  font-weight: 750;
+  letter-spacing: -0.2px;
+}
+
+.medivault-mobile .ma-section-heading > span {
+  flex-shrink: 0;
+  padding: 5px 8px;
+  border-radius: 7px;
+  background: var(--ma-input);
+  color: var(--ma-primary);
+  font-size: 9px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* SEARCH */
+
+.medivault-mobile .ma-search {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 40px;
+  padding: 0 11px;
+  border: 1px solid var(--ma-border);
+  border-radius: 9px;
+  background: var(--ma-input);
+  color: var(--ma-muted);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.medivault-mobile .ma-search:focus-within {
+  border-color: var(--ma-primary);
+  box-shadow: 0 0 0 3px rgba(8, 121, 201, 0.08);
+}
+
+.medivault-mobile .ma-search > svg {
+  flex-shrink: 0;
+}
+
+.medivault-mobile .ma-search input {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ma-text);
+  font-family: inherit;
+  font-size: 11px;
+}
+
+.medivault-mobile .ma-search input::placeholder {
+  color: var(--ma-muted);
+  opacity: 0.8;
+}
+
+.medivault-mobile .ma-search button {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  padding: 2px;
+  border: 0;
+  background: transparent;
+  color: var(--ma-muted);
+  cursor: pointer;
+}
+
+/* FILTERS */
+
+.medivault-mobile .ma-filters {
+  display: flex;
+  gap: 7px;
+  margin: 12px 0 14px;
+  padding-bottom: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.medivault-mobile .ma-filters::-webkit-scrollbar {
+  display: none;
+}
+
+.medivault-mobile .ma-filters button {
+  min-height: 30px;
+  padding: 0 11px;
+  border: 1px solid var(--ma-border);
+  border-radius: 8px;
+  background: var(--ma-surface);
+  color: var(--ma-muted);
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.medivault-mobile .ma-filters button.active {
+  border-color: rgba(8, 121, 201, 0.22);
+  background: rgba(8, 121, 201, 0.09);
+  color: var(--ma-primary);
+  font-weight: 700;
+}
+
+/* APPOINTMENT LIST */
+
+.medivault-mobile .ma-list {
+  display: grid;
+  gap: 10px;
+}
+
+.medivault-mobile .ma-card {
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid var(--ma-border);
+  border-radius: 12px;
+  background: var(--ma-surface);
+  transition: border-color 0.2s ease;
+}
+
+.medivault-mobile .ma-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 13px;
+}
+
+.medivault-mobile .ma-date {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+  color: var(--ma-primary);
+}
+
+.medivault-mobile .ma-date > svg {
+  flex-shrink: 0;
+}
+
+.medivault-mobile .ma-date strong {
+  color: var(--ma-text);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.medivault-mobile .ma-date span {
+  color: var(--ma-muted);
+  font-size: 10px;
+}
+
+.medivault-mobile .ma-status {
+  flex-shrink: 0;
+  padding: 5px 8px;
+  border-radius: 20px;
+  font-size: 9px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.medivault-mobile .ma-status.upcoming {
+  background: #fff5e6;
+  color: #a66a1c;
+}
+
+.medivault-mobile .ma-status.completed {
+  background: #eaf8f0;
+  color: #24784f;
+}
+
+.medivault-mobile .ma-status.cancelled {
+  background: #fff0f1;
+  color: #a33d48;
+}
+
+/* DOCTOR INFORMATION */
+
+.medivault-mobile .ma-doctor {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.medivault-mobile .ma-doctor-icon {
+  display: grid;
+  width: 37px;
+  height: 37px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 10px;
+  background: rgba(8, 121, 201, 0.09);
+  color: var(--ma-primary);
+}
+
+.medivault-mobile .ma-doctor > div:last-child {
+  min-width: 0;
+}
+
+.medivault-mobile .ma-doctor h3 {
+  margin: 0;
+  color: var(--ma-heading);
+  font-size: 12px;
+  font-weight: 750;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.medivault-mobile .ma-doctor p {
+  margin: 3px 0 0;
+  color: var(--ma-muted);
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+/* HOSPITAL AND CONTACT */
+
+.medivault-mobile .ma-meta {
+  display: grid;
+  gap: 7px;
+  margin-top: 12px;
+  padding-top: 11px;
+  border-top: 1px solid var(--ma-border);
+}
+
+.medivault-mobile .ma-meta span {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  color: var(--ma-muted);
+  font-size: 10px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.medivault-mobile .ma-meta svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: var(--ma-primary);
+}
+
+.medivault-mobile .ma-reason {
+  padding-top: 9px;
+  margin: 9px 0 0;
+  border-top: 1px solid var(--ma-border);
+  color: var(--ma-muted);
+  font-size: 10px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+/* ACTIONS */
+
+.medivault-mobile .ma-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding-top: 11px;
+  margin-top: 11px;
+  border-top: 1px solid var(--ma-border);
+}
+
+.medivault-mobile .ma-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 31px;
+  padding: 0 9px;
+  border: 1px solid var(--ma-border);
+  border-radius: 8px;
+  background: var(--ma-input);
+  color: var(--ma-text);
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.medivault-mobile .ma-actions button:active {
+  transform: scale(0.97);
+  opacity: 0.85;
+}
+
+.medivault-mobile .ma-actions .ma-complete {
+  border-color: #ccebdc;
+  background: #effaf4;
+  color: #24784f;
+}
+
+.medivault-mobile .ma-actions .ma-cancel,
+.medivault-mobile .ma-actions .ma-delete {
+  border-color: #f1d2d5;
+  background: #fff5f5;
+  color: #b44954;
+}
+
+.medivault-mobile .ma-actions .ma-edit {
+  border-color: rgba(8, 121, 201, 0.18);
+  background: rgba(8, 121, 201, 0.07);
+  color: var(--ma-primary);
+}
+
+.medivault-mobile .ma-actions .ma-delete {
+  width: 32px;
+  padding: 0;
+  margin-left: auto;
+}
+
+/* EMPTY AND LOADING STATES */
+
+.medivault-mobile .ma-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  padding: 34px 14px;
+  color: var(--ma-muted);
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.medivault-mobile .ma-empty > svg {
+  color: var(--ma-primary);
+}
+
+.medivault-mobile .ma-empty h3 {
+  margin: 0;
+  color: var(--ma-heading);
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.medivault-mobile .ma-empty p {
+  max-width: 260px;
+  margin: 0;
+}
+
+.medivault-mobile .ma-empty .ma-add-button {
+  margin-top: 5px;
+}
+
+
+/* =========================================
+   MEDIVAULT — APPOINTMENT MODAL
+   Match the Medical Records modal design
+========================================= */
+
+.ma-portal-root {
+  --ma-primary: #0879c9;
+  --ma-text: #172b4d;
+  --ma-heading: #14243b;
+  --ma-muted: #8290a4;
+  --ma-border: #e8eef7;
+  --ma-surface: #ffffff;
+  --ma-input: #f7faff;
+  --ma-bg: #f5f8fc;
+
+  position: relative;
+  z-index: 2000;
+  color-scheme: light;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.ma-portal-root[data-theme="dark"] {
+  --ma-bg: #050505;
+  --ma-surface: #111111;
+  --ma-input: #181818;
+  --ma-text: #e5eaf2;
+  --ma-heading: #f4f7fb;
+  --ma-muted: #929baa;
+  --ma-border: #292929;
+
+  color-scheme: dark;
+}
+
+/* OVERLAY */
+
+.ma-portal-root .ma-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+
+  padding:
+    max(16px, env(safe-area-inset-top))
+    10px
+    max(16px, env(safe-area-inset-bottom));
+
+  overflow-y: auto;
+
+  background: rgba(12, 27, 48, 0.62);
+
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+}
+
+/* MODAL CONTAINER */
+
+.ma-portal-root .ma-modal {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  max-width: 540px;
+
+  max-height: calc(
+    100dvh -
+    env(safe-area-inset-top) -
+    env(safe-area-inset-bottom) -
+    32px
+  );
+
+  padding: 15px 15px 10px;
+
+  overflow: hidden;
+
+  border: 1px solid var(--ma-border);
+  border-radius: 14px;
+
+  background: var(--ma-surface);
+  color: var(--ma-text);
+
+  box-shadow: 0 14px 45px rgba(15, 35, 65, 0.20);
+
+  overscroll-behavior: contain;
+}
+
+/* HEADER */
+
+.ma-portal-root .ma-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-shrink: 0;
+
+  gap: 10px;
+  margin-bottom: 17px;
+}
+
+.ma-portal-root .ma-modal-header > div {
+  min-width: 0;
+}
+
+.ma-portal-root .ma-modal-header .ma-eyebrow {
+  display: block;
+  color: var(--ma-primary);
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 1px;
+  line-height: 1.4;
+}
+
+.ma-portal-root .ma-modal-header h2 {
+  margin: 4px 0 4px;
+  color: var(--ma-heading);
+  font-size: 17px;
+  font-weight: 750;
+  line-height: 1.3;
+  letter-spacing: -0.35px;
+}
+
+.ma-portal-root .ma-modal-header p {
+  margin: 0;
+  color: var(--ma-muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.ma-portal-root .ma-modal-header > button {
+  display: grid;
+  width: 31px;
+  height: 31px;
+  flex-shrink: 0;
+  place-items: center;
+
+  border: 1px solid var(--ma-border);
+  border-radius: 9px;
+
+  background: var(--ma-input);
+  color: var(--ma-muted);
+
+  cursor: pointer;
+}
+
+.ma-portal-root .ma-modal-header > button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* FORM SCROLL AREA */
+
+.ma-portal-root .ma-modal > form {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  padding-bottom: 3px;
+
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* FORM GRID */
+
+.ma-portal-root .ma-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 12px 9px;
+}
+
+.ma-portal-root .ma-form-grid label {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+
+  color: var(--ma-text);
+  font-size: 10px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.ma-portal-root .ma-form-grid label.full {
+  grid-column: 1 / -1;
+}
+
+/* INPUTS */
+
+.ma-portal-root .ma-form-grid input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 37px;
+  min-height: 37px;
+
+  padding: 0 10px;
+
+  border: 1px solid var(--ma-border);
+  border-radius: 8px;
+
+  outline: none;
+  background: var(--ma-input);
+  color: var(--ma-text);
+
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 450;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.ma-portal-root .ma-form-grid input:focus {
+  border-color: var(--ma-primary);
+  box-shadow: 0 0 0 3px rgba(8, 121, 201, 0.08);
+}
+
+.ma-portal-root .ma-form-grid input::placeholder,
+.ma-portal-root .ma-form-grid textarea::placeholder {
+  color: var(--ma-muted);
+  opacity: 0.8;
+}
+
+/* DATE AND TIME INPUTS */
+
+.ma-portal-root .ma-form-grid input[type="date"],
+.ma-portal-root .ma-form-grid input[type="time"] {
+  min-width: 0;
+  padding: 0 8px;
+
+  color: var(--ma-text);
+  font-size: 10px;
+  font-weight: 500;
+
+  color-scheme: inherit;
+}
+
+.ma-portal-root .ma-form-grid input[type="date"]::-webkit-calendar-picker-indicator,
+.ma-portal-root .ma-form-grid input[type="time"]::-webkit-calendar-picker-indicator {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+
+  cursor: pointer;
+  opacity: 0.85;
+}
+
+/* TEXTAREA */
+
+.ma-portal-root .ma-form-grid textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 68px;
+
+  padding: 10px;
+
+  border: 1px solid var(--ma-border);
+  border-radius: 8px;
+
+  outline: none;
+  resize: vertical;
+
+  background: var(--ma-input);
+  color: var(--ma-text);
+
+  font-family: inherit;
+  font-size: 10px;
+  line-height: 1.5;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.ma-portal-root .ma-form-grid textarea:focus {
+  border-color: var(--ma-primary);
+  box-shadow: 0 0 0 3px rgba(8, 121, 201, 0.08);
+}
+
+/* FORM ERROR */
+
+.ma-portal-root .ma-form-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+
+  padding: 9px 10px;
+  margin-top: 12px;
+
+  border: 1px solid #f1d2d5;
+  border-radius: 8px;
+
+  background: #fff1f1;
+  color: #a33d48;
+
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.ma-portal-root .ma-form-error svg {
+  flex-shrink: 0;
+}
+
+/* FOOTER */
+
+.ma-portal-root .ma-modal-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-shrink: 0;
+
+  gap: 8px;
+
+  padding: 11px 0 5px;
+  margin-top: 12px;
+
+  border-top: 1px solid var(--ma-border);
+  background: var(--ma-surface);
+}
+
+.ma-portal-root .ma-modal-footer button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 36px;
+  padding: 0 13px;
+
+  border-radius: 8px;
+
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 700;
+
+  white-space: nowrap;
+  cursor: pointer;
+
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.ma-portal-root .ma-modal-footer button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.ma-portal-root .ma-modal-cancel {
+  border: 1px solid var(--ma-border);
+  background: var(--ma-surface);
+  color: var(--ma-muted);
+}
+
+.ma-portal-root .ma-save {
+  border: 1px solid var(--ma-primary);
+  background: var(--ma-primary);
+  color: #ffffff;
+}
+
+.ma-portal-root .ma-save:disabled,
+.ma-portal-root .ma-modal-cancel:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* DARK MODAL */
+
+.ma-portal-root[data-theme="dark"] .ma-modal {
+  border-color: var(--ma-border);
+  background: var(--ma-surface);
+}
+
+.ma-portal-root[data-theme="dark"] .ma-form-error {
+  border-color: rgba(180, 73, 84, 0.35);
+  background: rgba(180, 73, 84, 0.12);
+  color: #e58b94;
+}
+
+/* TABLET AND DESKTOP */
+
+@media (min-width: 600px) {
+  .ma-portal-root .ma-overlay {
+    padding: 24px;
+  }
+
+  .ma-portal-root .ma-modal {
+    max-width: 480px;
+    padding: 19px 19px 12px;
+    border-radius: 15px;
+  }
+
+  .ma-portal-root .ma-modal-header {
+    margin-bottom: 19px;
+  }
+
+  .ma-portal-root .ma-form-grid {
+    gap: 14px 12px;
+  }
+}
+
+/* SMALL PHONES */
+
+@media (max-width: 360px) {
+  .ma-portal-root .ma-overlay {
+    padding-right: 9px;
+    padding-left: 9px;
+  }
+
+  .ma-portal-root .ma-modal {
+    padding: 13px 12px 9px;
+  }
+
+  .ma-portal-root .ma-form-grid {
+    gap: 11px 8px;
+  }
+
+  .ma-portal-root .ma-form-grid input {
+    padding-right: 7px;
+    padding-left: 7px;
+    font-size: 9px;
+  }
+
+  .ma-portal-root .ma-modal-footer button {
+    padding: 0 11px;
+  }
+}

@@ -1,0 +1,805 @@
+
+/* =========================================
+   MEDIVAULT — PREMIUM MOBILE DASHBOARD
+========================================= */
+
+.medivault-mobile .mdashboard {
+  width: 100%;
+  max-width: 760px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 22px 17px 30px;
+  color: var(--mv-text);
+  background: var(--mv-bg);
+}
+
+/* =========================================
+   WELCOME HEADER
+========================================= */
+
+.medivault-mobile .mdashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 27px;
+}
+
+.medivault-mobile .mdashboard-welcome {
+  min-width: 0;
+}
+
+.medivault-mobile .mdashboard-eyebrow {
+  margin: 0 0 7px;
+  color: var(--mv-primary);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.medivault-mobile .mdashboard-welcome h1 {
+  margin: 0;
+  color: var(--mv-heading);
+  font-size: 23px;
+  font-weight: 750;
+  line-height: 1.25;
+  letter-spacing: -0.8px;
+  overflow-wrap: anywhere;
+}
+
+.medivault-mobile .mdashboard-subtitle {
+  margin: 6px 0 0;
+  color: var(--mv-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.medivault-mobile .mdashboard-notification {
+  position: relative;
+  display: flex;
+  flex: 0 0 43px;
+  align-items: center;
+  justify-content: center;
+  width: 43px;
+  height: 43px;
+  color: var(--mv-text);
+  background: var(--mv-surface);
+  border: 1px solid var(--mv-border);
+  border-radius: 14px;
+  text-decoration: none;
+  box-shadow: var(--mv-shadow);
+  transition: transform 0.2s ease;
+}
+
+.medivault-mobile .mdashboard-notification:active {
+  transform: scale(0.94);
+}
+
+.medivault-mobile .mdashboard-notification-count {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  color: #ffffff;
+  background: #e5484d;
+  border: 2px solid var(--mv-bg);
+  border-radius: 20px;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+/* =========================================
+   SECTION HEADINGS
+========================================= */
+
+.medivault-mobile .mdashboard-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 13px;
+}
+
+.medivault-mobile .mdashboard-section-heading > div {
+  min-width: 0;
+}
+
+.medivault-mobile .mdashboard-section-label {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--mv-primary);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.15px;
+}
+
+.medivault-mobile .mdashboard-section-heading h2 {
+  margin: 0;
+  color: var(--mv-heading);
+  font-size: 17px;
+  font-weight: 750;
+  letter-spacing: -0.45px;
+}
+
+.medivault-mobile .mdashboard-heading-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  color: var(--mv-primary);
+  background: color-mix(in srgb, var(--mv-primary) 10%, var(--mv-surface));
+  border-radius: 12px;
+}
+
+/* =========================================
+   ANATOMY / HEALTH OVERVIEW
+========================================= */
+
+.medivault-mobile .mdashboard-anatomy-section {
+  overflow: hidden;
+  margin-bottom: 21px;
+  padding: 16px;
+  background: var(--mv-surface);
+  border: 1px solid var(--mv-border);
+  border-radius: 19px;
+  box-shadow: var(--mv-shadow);
+}
+
+.medivault-mobile .mdashboard-anatomy {
+  position: relative;
+  width: 100%;
+  min-height: 250px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(
+      ellipse at center,
+      color-mix(in srgb, var(--mv-primary) 9%, var(--mv-surface)) 0%,
+      var(--mv-surface) 70%
+    );
+  border: 1px solid var(--mv-border);
+  border-radius: 15px;
+}
+
+/* Keep the existing 3D anatomy viewer responsive */
+
+.medivault-mobile .mdashboard-anatomy > * {
+  width: 100%;
+  max-width: 100%;
+}
+
+.medivault-mobile .mdashboard-anatomy canvas {
+  display: block;
+  max-width: 100%;
+  touch-action: pan-y;
+}
+
+.medivault-mobile .mdashboard-anatomy-caption {
+  margin: 11px 2px 0;
+  color: var(--mv-muted);
+  font-size: 11px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* =========================================
+   HEALTH STATISTICS
+========================================= */
+
+.medivault-mobile .mdashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  margin-bottom: 26px;
+}
+
+.medivault-mobile .mdashboard-stat-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 11px;
+  background: var(--mv-surface);
+  border: 1px solid var(--mv-border);
+  border-radius: 16px;
+  box-shadow: var(--mv-shadow);
+}
+
+.medivault-mobile .mdashboard-stat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+}
+
+.medivault-mobile .mdashboard-stat-icon.cyan {
+  color: #0788ba;
+  background: #e5f7fc;
+}
+
+.medivault-mobile .mdashboard-stat-icon.purple {
+  color: #8662d8;
+  background: #f0eaff;
+}
+
+.medivault-mobile .mdashboard-stat-icon.blue {
+  color: #2678d8;
+  background: #e9f1ff;
+}
+
+.medivault-mobile .mdashboard-stat-info {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.medivault-mobile .mdashboard-stat-info strong {
+  color: var(--mv-heading);
+  font-size: 22px;
+  font-weight: 750;
+  line-height: 1.1;
+}
+
+.medivault-mobile .mdashboard-stat-info span {
+  color: var(--mv-muted);
+  font-size: 10px;
+  font-weight: 550;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   QUICK ACCESS
+========================================= */
+
+.medivault-mobile .mdashboard-quick-section {
+  margin-bottom: 26px;
+}
+
+.medivault-mobile .mdashboard-quick-links {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 9px;
+}
+
+.medivault-mobile .mdashboard-quick-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 61px;
+  padding: 11px 13px;
+  color: var(--mv-text);
+  background: var(--mv-surface);
+  border: 1px solid var(--mv-border);
+  border-radius: 15px;
+  text-decoration: none;
+  box-shadow: var(--mv-shadow);
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.medivault-mobile .mdashboard-quick-card:active {
+  transform: scale(0.985);
+}
+
+.medivault-mobile .mdashboard-quick-icon {
+  display: flex;
+  flex: 0 0 38px;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+}
+
+.medivault-mobile .mdashboard-quick-icon.records {
+  color: #0788ba;
+  background: #e5f7fc;
+}
+
+.medivault-mobile .mdashboard-quick-icon.medicines {
+  color: #8662d8;
+  background: #f0eaff;
+}
+
+.medivault-mobile .mdashboard-quick-icon.appointments {
+  color: #2678d8;
+  background: #e9f1ff;
+}
+
+.medivault-mobile .mdashboard-quick-card > span:nth-child(2) {
+  flex: 1;
+  color: var(--mv-heading);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.medivault-mobile .mdashboard-quick-card > svg {
+  flex-shrink: 0;
+  color: var(--mv-muted);
+}
+
+/* =========================================
+   UPCOMING APPOINTMENTS
+========================================= */
+
+.medivault-mobile .mdashboard-appointments-section {
+  margin-bottom: 21px;
+}
+
+.medivault-mobile .mdashboard-view-all {
+  flex-shrink: 0;
+  color: var(--mv-primary);
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.medivault-mobile .mdashboard-appointment-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.medivault-mobile .mdashboard-appointment-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  background: var(--mv-surface);
+  border: 1px solid var(--mv-border);
+  border-radius: 16px;
+  box-shadow: var(--mv-shadow);
+}
+
+.medivault-mobile .mdashboard-appointment-icon {
+  display: flex;
+  flex: 0 0 39px;
+  align-items: center;
+  justify-content: center;
+  width: 39px;
+  height: 39px;
+  color: var(--mv-primary);
+  background: color-mix(in srgb, var(--mv-primary) 10%, var(--mv-surface));
+  border-radius: 12px;
+}
+
+.medivault-mobile .mdashboard-appointment-info {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.medivault-mobile .mdashboard-appointment-info strong {
+  color: var(--mv-heading);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.medivault-mobile .mdashboard-appointment-info span {
+  color: var(--mv-text);
+  font-size: 11px;
+}
+
+.medivault-mobile .mdashboard-appointment-info small {
+  color: var(--mv-muted);
+  font-size: 10px;
+}
+
+.medivault-mobile .mdashboard-appointment-info .mdashboard-appointment-date {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 4px;
+  color: var(--mv-primary);
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.medivault-mobile .mdashboard-appointment-date svg {
+  flex-shrink: 0;
+}
+
+/* =========================================
+   EMPTY AND LOADING STATES
+========================================= */
+
+.medivault-mobile .mdashboard-empty {
+  display: flex;
+  min-height: 125px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 17px;
+  color: var(--mv-muted);
+  background: var(--mv-surface);
+  border: 1px dashed var(--mv-border);
+  border-radius: 16px;
+  text-align: center;
+}
+
+.medivault-mobile .mdashboard-empty > svg {
+  color: var(--mv-primary);
+}
+
+.medivault-mobile .mdashboard-empty p {
+  margin: 0;
+  color: var(--mv-muted);
+  font-size: 11px;
+}
+
+.medivault-mobile .mdashboard-empty a {
+  color: var(--mv-primary);
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.medivault-mobile .mdashboard-loading-icon {
+  animation: mdashboard-spin 1s linear infinite;
+}
+
+@keyframes mdashboard-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================
+   AI ASSISTANT FEATURE CARD
+========================================= */
+
+.medivault-mobile .mdashboard-ai-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 83px;
+  margin-bottom: 17px;
+  padding: 14px;
+  color: #ffffff;
+  background: linear-gradient(115deg, #0879c9, #1767b5);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 17px;
+  text-decoration: none;
+  box-shadow: 0 8px 22px rgba(8, 121, 201, 0.18);
+  transition: transform 0.18s ease;
+}
+
+.medivault-mobile .mdashboard-ai-card:active {
+  transform: scale(0.985);
+}
+
+.medivault-mobile .mdashboard-ai-icon {
+  display: flex;
+  flex: 0 0 42px;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 13px;
+}
+
+.medivault-mobile .mdashboard-ai-copy {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.medivault-mobile .mdashboard-ai-copy strong {
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.medivault-mobile .mdashboard-ai-copy small {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.medivault-mobile .mdashboard-ai-card > svg {
+  flex-shrink: 0;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* =========================================
+   REFRESH CONTROL
+========================================= */
+
+.medivault-mobile .mdashboard-refresh {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 12px;
+  color: var(--mv-muted);
+  background: transparent;
+  border: 1px solid var(--mv-border);
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.medivault-mobile .mdashboard-refresh:disabled {
+  opacity: 0.6;
+}
+
+/* =========================================
+   ERROR AND AUTHENTICATION ALERTS
+========================================= */
+
+.medivault-mobile .mdashboard-alert {
+  margin-bottom: 16px;
+  padding: 13px;
+  color: var(--mv-text);
+  background: var(--mv-surface);
+  border: 1px solid var(--mv-border);
+  border-radius: 13px;
+}
+
+.medivault-mobile .mdashboard-alert-error {
+  border-color: color-mix(in srgb, #dc4444 35%, var(--mv-border));
+  background: color-mix(in srgb, #dc4444 6%, var(--mv-surface));
+}
+
+.medivault-mobile .mdashboard-alert strong {
+  color: var(--mv-danger);
+  font-size: 12px;
+}
+
+.medivault-mobile .mdashboard-alert p {
+  margin: 5px 0;
+  color: var(--mv-muted);
+  font-size: 11px;
+}
+
+.medivault-mobile .mdashboard-alert a {
+  color: var(--mv-primary);
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.medivault-mobile .mdashboard-alert button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 32px;
+  margin-top: 7px;
+  padding: 6px 10px;
+  color: var(--mv-primary);
+  background: var(--mv-surface-soft);
+  border: 1px solid var(--mv-border);
+  border-radius: 9px;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+/* =========================================
+   DARK THEME — DASHBOARD
+========================================= */
+
+.medivault-mobile .mobile-layout[data-theme="dark"] .mdashboard-stat-icon.cyan,
+.medivault-mobile .mobile-layout[data-theme="dark"] .mdashboard-quick-icon.records {
+  color: #63c8eb;
+  background: #142b34;
+}
+
+.medivault-mobile .mobile-layout[data-theme="dark"] .mdashboard-stat-icon.purple,
+.medivault-mobile .mobile-layout[data-theme="dark"] .mdashboard-quick-icon.medicines {
+  color: #b69aff;
+  background: #282039;
+}
+
+.medivault-mobile .mobile-layout[data-theme="dark"] .mdashboard-stat-icon.blue,
+.medivault-mobile .mobile-layout[data-theme="dark"] .mdashboard-quick-icon.appointments {
+  color: #83b8ff;
+  background: #192a40;
+}
+
+.medivault-mobile .mobile-layout[data-theme="dark"] .mdashboard-anatomy {
+  background:
+    radial-gradient(
+      ellipse at center,
+      #172331 0%,
+      #111111 72%
+    );
+}
+
+.medivault-mobile .mobile-layout[data-theme="dark"] .mdashboard-appointment-icon {
+  background: #192b3b;
+}
+
+.medivault-mobile .mobile-layout[data-theme="dark"] .mdashboard-alert-error {
+  background: #241515;
+}
+
+/* =========================================
+   SMALL PHONE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 380px) {
+  .medivault-mobile .mdashboard {
+    padding-right: 13px;
+    padding-left: 13px;
+  }
+
+  .medivault-mobile .mdashboard-welcome h1 {
+    font-size: 21px;
+  }
+
+  .medivault-mobile .mdashboard-stats {
+    gap: 6px;
+  }
+
+  .medivault-mobile .mdashboard-stat-card {
+    padding: 11px 8px;
+    gap: 10px;
+  }
+
+  .medivault-mobile .mdashboard-stat-info strong {
+    font-size: 20px;
+  }
+
+  .medivault-mobile .mdashboard-stat-info span {
+    font-size: 9px;
+  }
+
+  .medivault-mobile .mdashboard-anatomy {
+    min-height: 225px;
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (min-width: 600px) {
+  .medivault-mobile .mdashboard {
+    padding: 28px 24px 35px;
+  }
+
+  .medivault-mobile .mdashboard-quick-links {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .medivault-mobile .mdashboard-quick-card {
+    min-height: 105px;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+  }
+
+  .medivault-mobile .mdashboard-quick-card > svg {
+    display: none;
+  }
+
+  .medivault-mobile .mdashboard-anatomy {
+    min-height: 330px;
+  }
+}
+/* ------------------------------------------------- */
+
+
+/* =========================================
+   DASHBOARD — NOTIFICATION + PROFILE ACTIONS
+========================================= */
+
+.medivault-mobile .mdashboard-header-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 9px;
+}
+
+.medivault-mobile .mdashboard-profile-avatar {
+  position: relative;
+  display: flex;
+  flex: 0 0 43px;
+  align-items: center;
+  justify-content: center;
+  width: 43px;
+  height: 43px;
+  overflow: hidden;
+  color: var(--mv-primary);
+  background: color-mix(
+    in srgb,
+    var(--mv-primary) 10%,
+    var(--mv-surface)
+  );
+  border: 1px solid var(--mv-border);
+  border-radius: 14px;
+  box-shadow: var(--mv-shadow);
+  text-decoration: none;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.medivault-mobile .mdashboard-profile-avatar:active {
+  transform: scale(0.94);
+}
+
+.medivault-mobile .mdashboard-profile-image {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+.medivault-mobile .mdashboard-profile-initial {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: var(--mv-primary);
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+/* Smaller phones */
+@media (max-width: 380px) {
+  .medivault-mobile .mdashboard-header-actions {
+    gap: 7px;
+  }
+
+  .medivault-mobile .mdashboard-profile-avatar {
+    flex-basis: 40px;
+    width: 40px;
+    height: 40px;
+  }
+
+  .medivault-mobile .mdashboard-notification {
+    flex-basis: 40px;
+    width: 40px;
+    height: 40px;
+  }
+}
+
+.mdashboard-anatomy-legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 14px 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--mv-muted, #8290a4);
+}
+
+.mdashboard-anatomy-legend-dot {
+  width: 10px;
+  height: 10px;
+  flex: 0 0 10px;
+  border-radius: 50%;
+  background: #ff0808;
+  box-shadow: 0 0 7px rgba(255, 8, 8, 0.35);
+}

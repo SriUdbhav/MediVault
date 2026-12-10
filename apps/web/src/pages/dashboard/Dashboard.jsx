@@ -151,6 +151,7 @@ function Dashboard() {
   const [selectedRegion, setSelectedRegion] = useState(null);
 
   const [recordCount, setRecordCount] = useState(0);
+  const [medicalRecords, setMedicalRecords] = useState([]);
 
   const [medicines, setMedicines] = useState([]);
   const [medicineCount, setMedicineCount] = useState(0);
@@ -383,6 +384,8 @@ function Dashboard() {
       const appointmentList =
         appointmentsResponse.data?.appointments || [];
 
+      // Keep all medical records available for anatomical analysis.
+      setMedicalRecords(records);
       setRecordCount(records.length);
 
       setMedicines(medicineList);
@@ -416,6 +419,19 @@ function Dashboard() {
       setDataLoading(false);
     }
   }, [handleUnauthorized]);
+
+  // ONLY EXPLICITLY AFFECTED FINDINGS FROM COMPLETED ANALYSES.
+  // Uncertain and resolved findings are never highlighted.
+
+  const highlightedRegions = medicalRecords
+    .filter(
+      (record) => record.analysisStatus === "completed"
+    )
+    .flatMap((record) =>
+      (record.bodyRegions || []).filter(
+        (region) => region.status === "affected"
+      )
+    );
 
   // INITIAL LOAD + AUTOMATIC NOTIFICATION REFRESH
 
@@ -706,51 +722,11 @@ function Dashboard() {
                 <div className="compact-body-viewer">
                   <HumanBody3D
                     onSelectRegion={setSelectedRegion}
+                    highlightedRegions={highlightedRegions}
                   />
                 </div>
 
-                <div className="compact-body-details">
-                  <div className="body-details-icon">
-                    <Activity size={22} />
-                  </div>
-
-                  <span className="body-details-label">
-                    SELECTED ANATOMICAL STRUCTURE
-                  </span>
-
-                  <h3>
-                    {selectedRegion?.name || "No structure selected"}
-                  </h3>
-
-                  {selectedRegion ? (
-                    <ul className="selected-anatomy-points">
-                      <li>
-                        <strong>System:</strong>{" "}
-                        {selectedSystem}
-                      </li>
-
-                      <li>
-                        <strong>Location:</strong>{" "}
-                        {shortText(
-                          selectedRegion.location,
-                          "Not available"
-                        )}
-                      </li>
-
-                      <li>
-                        <strong>Function:</strong>{" "}
-                        {shortText(
-                          selectedRegion.function,
-                          "Information not available"
-                        )}
-                      </li>
-                    </ul>
-                  ) : (
-                    <p className="anatomy-hint">
-                      Rotate, zoom and select a body structure.
-                    </p>
-                  )}
-                </div>
+                
               </div>
             </section>
           </aside>

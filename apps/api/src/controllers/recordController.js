@@ -47,7 +47,7 @@ const getSafeRecord = (record) => {
   return safeRecord;
 };
 
-// Upload a medical record and analyze its anatomical findings.
+// Upload a medical document and analyze its contents.
 export const uploadRecord = async (req, res) => {
   let storedPath;
   let record;
@@ -84,13 +84,16 @@ export const uploadRecord = async (req, res) => {
     }
 
     if (
+      typeof hospital !== "string" ||
+      typeof doctor !== "string" ||
+      typeof description !== "string" ||
       hospital.length > 150 ||
       doctor.length > 120 ||
       description.length > 1000
     ) {
       return res.status(400).json({
         success: false,
-        message: "One or more record details are too long.",
+        message: "One or more record details are invalid or too long.",
       });
     }
 
@@ -107,7 +110,6 @@ export const uploadRecord = async (req, res) => {
       }
     }
 
-    // Verify the actual file content.
     const detectedType = await fileTypeFromBuffer(req.file.buffer);
 
     if (
@@ -134,7 +136,6 @@ export const uploadRecord = async (req, res) => {
       flag: "wx",
     });
 
-    // Save the original medical record first.
     record = await MedicalRecord.create({
       user: req.user.userId,
       title: title.trim(),
@@ -148,33 +149,46 @@ export const uploadRecord = async (req, res) => {
       mimeType: detectedType.mime,
       fileSize: req.file.size,
       analysisStatus: "pending",
+      analysisSummary: "",
+      findings: [],
       bodyRegions: [],
     });
 
-    // Analyze the uploaded document separately.
-    // An AI failure must never cancel a successful record upload.
+    // Analyze the document without making upload dependent on Gemini.
     try {
-      const bodyRegions = await analyzeMedicalDocumentRegions({
+      console.log("\n========== MEDIVAULT ANALYSIS STARTED ==========");
+      console.log("Record ID:", record._id);
+      console.log("Document:", record.originalName);
+
+      const analysis = await analyzeMedicalDocumentRegions({
         data: req.file.buffer.toString("base64"),
         mimeType: detectedType.mime,
         title: record.title,
         category: record.category,
       });
 
-      record.bodyRegions = bodyRegions;
+      record.analysisSummary = analysis.summary;
+      record.findings = analysis.findings;
+      record.bodyRegions = analysis.bodyRegions;
+
       record.analysisStatus = "completed";
       record.analysisUpdatedAt = new Date();
 
       await record.save();
 
-      console.log(
-        `Medical document analysis completed: ${record._id}`
-      );
+      console.log("Analysis completed successfully.");
+      console.log("Summary:", record.analysisSummary);
+      console.log("Findings:", JSON.stringify(record.findings, null, 2));
+      console.log("Body regions:", JSON.stringify(record.bodyRegions, null, 2));
+      console.log("================================================\n");
     } catch (analysisError) {
-      console.error(
-        "Medical document analysis failed:",
-        analysisError.message
-      );
+      console.error("\n========== GEMINI ANALYSIS ERROR ==========");
+      console.error("Error name:", analysisError?.name);
+      console.error("Error message:", analysisError?.message);
+      console.error("Error code:", analysisError?.code);
+      console.error("Error cause:", analysisError?.cause);
+      console.error("Full error:", analysisError);
+      console.error("============================================\n");
 
       record.analysisStatus = "failed";
       record.analysisUpdatedAt = new Date();
@@ -182,7 +196,7 @@ export const uploadRecord = async (req, res) => {
       await record.save().catch((saveError) => {
         console.error(
           "Unable to save analysis failure status:",
-          saveError.message
+          saveError
         );
       });
     }
@@ -193,12 +207,11 @@ export const uploadRecord = async (req, res) => {
       record: getSafeRecord(record),
     });
   } catch (error) {
-    // Delete the physical file only if the upload/database operation failed.
     if (!record && storedPath) {
       await fs.unlink(storedPath).catch(() => {});
     }
 
-    console.error("Medical record upload error:", error.message);
+    console.error("Medical record upload error:", error);
 
     return res.status(500).json({
       success: false,
@@ -223,7 +236,7 @@ export const getRecords = async (req, res) => {
       records,
     });
   } catch (error) {
-    console.error("Get records error:", error.message);
+    console.error("Get records error:", error);
 
     return res.status(500).json({
       success: false,
@@ -266,7 +279,7 @@ export const viewRecordFile = async (req, res) => {
       }
     });
   } catch (error) {
-    console.error("View record error:", error.message);
+    console.error("View record error:", error);
 
     return res.status(500).json({
       success: false,
@@ -304,7 +317,7 @@ export const downloadRecordFile = async (req, res) => {
       }
     });
   } catch (error) {
-    console.error("Download record error:", error.message);
+    console.error("Download record error:", error);
 
     return res.status(500).json({
       success: false,
@@ -337,7 +350,7 @@ export const deleteRecord = async (req, res) => {
 
     await fs.unlink(filePath).catch((error) => {
       if (error.code !== "ENOENT") {
-        console.error("Record file deletion error:", error.message);
+        console.error("Record file deletion error:", error);
       }
     });
 
@@ -346,7 +359,7 @@ export const deleteRecord = async (req, res) => {
       message: "Medical record deleted successfully.",
     });
   } catch (error) {
-    console.error("Delete record error:", error.message);
+    console.error("Delete record error:", error);
 
     return res.status(500).json({
       success: false,

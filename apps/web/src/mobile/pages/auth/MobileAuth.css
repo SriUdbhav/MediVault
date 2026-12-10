@@ -1,0 +1,547 @@
+
+/* =========================================
+   MEDIVAULT MOBILE AUTHENTICATION
+========================================= */
+
+.medivault-mobile .mauth-page {
+  --mauth-bg: #f4f8fc;
+  --mauth-surface: #ffffff;
+  --mauth-text: #172b4d;
+  --mauth-heading: #14243b;
+  --mauth-muted: #8190a5;
+  --mauth-primary: #0879c9;
+  --mauth-primary-hover: #0665aa;
+  --mauth-border: #e4ebf3;
+  --mauth-input: #f8fafd;
+  --mauth-soft: #edf6fd;
+  --mauth-error-bg: #fff0f0;
+  --mauth-error: #c83b3b;
+  --mauth-shadow: 0 14px 45px rgba(27, 59, 91, 0.08);
+
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  overflow-x: hidden;
+  padding: 0 18px;
+  background: var(--mauth-bg);
+  color: var(--mauth-text);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.medivault-mobile .mauth-page[data-theme="dark"] {
+  --mauth-bg: #050505;
+  --mauth-surface: #111111;
+  --mauth-text: #e8edf5;
+  --mauth-heading: #ffffff;
+  --mauth-muted: #9ba6b5;
+  --mauth-primary: #55a9ed;
+  --mauth-primary-hover: #78baff;
+  --mauth-border: #292929;
+  --mauth-input: #1b1b1b;
+  --mauth-soft: #171f29;
+  --mauth-error-bg: #2b1717;
+  --mauth-error: #ff8585;
+  --mauth-shadow: 0 14px 45px rgba(0, 0, 0, 0.28);
+}
+
+.medivault-mobile .mauth-page *,
+.medivault-mobile .mauth-page *::before,
+.medivault-mobile .mauth-page *::after {
+  box-sizing: border-box;
+}
+
+.medivault-mobile .mauth-background-decoration {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 50%;
+  filter: blur(1px);
+}
+
+.medivault-mobile .mauth-decoration-one {
+  width: 280px;
+  height: 280px;
+  top: -180px;
+  right: -120px;
+  background: rgba(8, 121, 201, 0.07);
+}
+
+.medivault-mobile .mauth-decoration-two {
+  width: 230px;
+  height: 230px;
+  bottom: -140px;
+  left: -130px;
+  background: rgba(8, 121, 201, 0.055);
+}
+
+.medivault-mobile .mauth-container {
+  width: 100%;
+  max-width: 430px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 1;
+}
+
+/* Header */
+
+.medivault-mobile .mauth-header {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.medivault-mobile .mauth-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--mauth-heading);
+  font-size: 19px;
+  font-weight: 750;
+  letter-spacing: -0.6px;
+}
+
+.medivault-mobile .mauth-brand-icon {
+  width: 37px;
+  height: 37px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: var(--mauth-primary);
+  color: #ffffff;
+}
+
+.medivault-mobile .mauth-brand-tag {
+  display: none;
+}
+
+.medivault-mobile .mauth-theme-button {
+  width: 37px;
+  height: 37px;
+  border: 1px solid var(--mauth-border);
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: var(--mauth-surface);
+  color: var(--mauth-muted);
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.medivault-mobile .mauth-theme-button:hover {
+  color: var(--mauth-primary);
+  border-color: var(--mauth-primary);
+}
+
+/* Main content */
+
+.medivault-mobile .mauth-content {
+  width: 100%;
+  max-width: 390px;
+  margin: 34px auto 25px;
+  padding: 27px 23px;
+  border: 1px solid var(--mauth-border);
+  border-radius: 19px;
+  background: var(--mauth-surface);
+  box-shadow: var(--mauth-shadow);
+}
+
+.medivault-mobile .mauth-heading {
+  margin-bottom: 25px;
+}
+
+.medivault-mobile .mauth-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 11px;
+  color: var(--mauth-primary);
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 1.15px;
+}
+
+.medivault-mobile .mauth-eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--mauth-primary);
+}
+
+.medivault-mobile .mauth-heading h1 {
+  margin: 0 0 9px;
+  color: var(--mauth-heading);
+  font-size: 25px;
+  line-height: 1.25;
+  font-weight: 750;
+  letter-spacing: -0.8px;
+}
+
+.medivault-mobile .mauth-heading p {
+  margin: 0;
+  color: var(--mauth-muted);
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+
+/* Form */
+
+.medivault-mobile .mauth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.medivault-mobile .mauth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.medivault-mobile .mauth-field label {
+  color: var(--mauth-heading);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.medivault-mobile .mauth-input-wrap {
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
+  border: 1px solid var(--mauth-border);
+  border-radius: 10px;
+  background: var(--mauth-input);
+  color: var(--mauth-muted);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.medivault-mobile .mauth-input-wrap:focus-within {
+  border-color: var(--mauth-primary);
+  box-shadow: 0 0 0 3px rgba(8, 121, 201, 0.09);
+}
+
+.medivault-mobile .mauth-input-wrap > svg {
+  flex-shrink: 0;
+  width: 17px;
+  height: 17px;
+}
+
+.medivault-mobile .mauth-input-wrap input,
+.medivault-mobile .mauth-input-wrap select {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--mauth-text);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 450;
+}
+
+.medivault-mobile .mauth-input-wrap input::placeholder {
+  color: var(--mauth-muted);
+  opacity: 0.8;
+}
+
+.medivault-mobile .mauth-input-wrap input:focus,
+.medivault-mobile .mauth-input-wrap select:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.medivault-mobile .mauth-input-wrap select {
+  appearance: none;
+  cursor: pointer;
+}
+
+.medivault-mobile .mauth-select-wrap {
+  position: relative;
+}
+
+.medivault-mobile .mauth-password-toggle {
+  width: 30px;
+  height: 32px;
+  flex-shrink: 0;
+  border: none;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  color: var(--mauth-muted);
+  cursor: pointer;
+}
+
+.medivault-mobile .mauth-password-toggle:hover {
+  color: var(--mauth-primary);
+}
+
+.medivault-mobile .mauth-field-hint {
+  color: var(--mauth-muted);
+  font-size: 10px;
+}
+
+/* Submit */
+
+.medivault-mobile .mauth-submit {
+  width: 100%;
+  min-height: 45px;
+  margin-top: 3px;
+  padding: 0 16px;
+  border: none;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  background: var(--mauth-primary);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.medivault-mobile .mauth-submit:hover:not(:disabled) {
+  background: var(--mauth-primary-hover);
+}
+
+.medivault-mobile .mauth-submit:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.medivault-mobile .mauth-submit:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.medivault-mobile .mauth-spinner {
+  animation: mauth-spin 0.8s linear infinite;
+}
+
+@keyframes mauth-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Errors */
+
+.medivault-mobile .mauth-error {
+  padding: 11px 12px;
+  border: 1px solid rgba(200, 59, 59, 0.16);
+  border-radius: 9px;
+  background: var(--mauth-error-bg);
+  color: var(--mauth-error);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+/* Divider and secondary action */
+
+.medivault-mobile .mauth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 22px 0 15px;
+  color: var(--mauth-muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+}
+
+.medivault-mobile .mauth-divider::before,
+.medivault-mobile .mauth-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--mauth-border);
+}
+
+.medivault-mobile .mauth-secondary-button {
+  min-height: 43px;
+  padding: 0 14px;
+  border: 1px solid var(--mauth-border);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--mauth-primary);
+  background: transparent;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: 0.2s ease;
+}
+
+.medivault-mobile .mauth-secondary-button:hover {
+  border-color: var(--mauth-primary);
+  background: var(--mauth-soft);
+}
+
+/* Security note */
+
+.medivault-mobile .mauth-security-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 22px;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--mauth-soft);
+  color: var(--mauth-primary);
+}
+
+.medivault-mobile .mauth-security-note > svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.medivault-mobile .mauth-security-note div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.medivault-mobile .mauth-security-note strong {
+  color: var(--mauth-heading);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.medivault-mobile .mauth-security-note span {
+  color: var(--mauth-muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* Register */
+
+.medivault-mobile .mauth-register-content {
+  margin-top: 17px;
+  padding-top: 20px;
+}
+
+.medivault-mobile .mauth-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 22px;
+  color: var(--mauth-muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.medivault-mobile .mauth-back-link:hover {
+  color: var(--mauth-primary);
+}
+
+.medivault-mobile .mauth-register-content .mauth-heading {
+  margin-bottom: 20px;
+}
+
+.medivault-mobile .mauth-register-content .mauth-form {
+  gap: 13px;
+}
+
+.medivault-mobile .mauth-switch {
+  margin: 19px 0 0;
+  color: var(--mauth-muted);
+  text-align: center;
+  font-size: 11.5px;
+}
+
+.medivault-mobile .mauth-switch a {
+  color: var(--mauth-primary);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Footer */
+
+.medivault-mobile .mauth-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  margin-top: auto;
+  padding: 18px 0 22px;
+  color: var(--mauth-muted);
+  font-size: 10px;
+}
+
+.medivault-mobile .mauth-footer svg {
+  flex-shrink: 0;
+  color: var(--mauth-primary);
+}
+
+/* Responsive */
+
+@media (max-width: 380px) {
+  .medivault-mobile .mauth-page {
+    padding: 0 13px;
+  }
+
+  .medivault-mobile .mauth-header {
+    min-height: 65px;
+  }
+
+  .medivault-mobile .mauth-content {
+    margin-top: 20px;
+    padding: 22px 17px;
+    border-radius: 15px;
+  }
+
+  .medivault-mobile .mauth-heading h1 {
+    font-size: 22px;
+  }
+
+  .medivault-mobile .mauth-form {
+    gap: 13px;
+  }
+
+  .medivault-mobile .mauth-register-content {
+    margin-top: 12px;
+  }
+}
+
+@media (min-width: 600px) {
+  .medivault-mobile .mauth-container {
+    justify-content: center;
+  }
+
+  .medivault-mobile .mauth-header {
+    min-height: 75px;
+  }
+
+  .medivault-mobile .mauth-content {
+    margin-top: 20px;
+    margin-bottom: 20px;
+  }
+
+  .medivault-mobile .mauth-footer {
+    margin-top: 0;
+  }
+}

@@ -1,0 +1,925 @@
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+/* =========================================
+   MEDIVAULT MOBILE — DESIGN SYSTEM
+========================================= */
+
+:root {
+  font-family: "Inter", sans-serif;
+  color-scheme: light;
+}
+
+.medivault-mobile {
+  --mv-bg: #f5f8fc;
+  --mv-surface: #ffffff;
+  --mv-surface-soft: #f7faff;
+  --mv-input-bg: #f8fafd;
+
+  --mv-text: #172b4d;
+  --mv-heading: #14243b;
+  --mv-muted: #8290a4;
+
+  --mv-primary: #0879c9;
+  --mv-primary-hover: #0665aa;
+
+  --mv-border: #e8eef5;
+  --mv-shadow: 0 5px 22px rgba(24, 52, 82, 0.055);
+  --mv-radius: 16px;
+
+  --mv-danger: #dc4444;
+  --mv-success: #16865b;
+  --mv-warning: #b7791f;
+
+  --mv-overlay: rgba(15, 23, 42, 0.45);
+  --mv-hover: #eef5fc;
+
+  width: 100%;
+  min-height: 100dvh;
+  overflow-x: clip;
+
+  color: var(--mv-text);
+  background: var(--mv-bg);
+
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: -0.15px;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* =========================================
+   DARK THEME — TRUE BLACK
+========================================= */
+
+.medivault-mobile .mobile-layout[data-theme="dark"] {
+  color-scheme: dark;
+
+  --mv-bg: #050505;
+  --mv-surface: #111111;
+  --mv-surface-soft: #191919;
+  --mv-input-bg: #171717;
+
+  --mv-text: #e8edf5;
+  --mv-heading: #ffffff;
+  --mv-muted: #9ba6b5;
+
+  --mv-primary: #58b2f5;
+  --mv-primary-hover: #82c8ff;
+
+  --mv-border: #292929;
+  --mv-shadow: 0 6px 22px rgba(0, 0, 0, 0.3);
+
+  --mv-danger: #ff8585;
+  --mv-success: #57d6a2;
+  --mv-warning: #f3c46b;
+
+  --mv-overlay: rgba(0, 0, 0, 0.72);
+  --mv-hover: #222222;
+}
+
+/* =========================================
+   CAPPUCCINO THEME — GLOBAL DESIGN TOKENS
+========================================= */
+
+/* Supports both a shared wrapper and a combined root element */
+.medivault-mobile[data-theme="cappuccino"],
+.medivault-mobile.mobile-layout[data-theme="cappuccino"],
+.medivault-mobile .mobile-layout[data-theme="cappuccino"] {
+  color-scheme: light;
+
+  --mv-bg: #f5ebdd;
+  --mv-surface: #fffaf3;
+  --mv-surface-soft: #f1e3d2;
+  --mv-input-bg: #f8f0e5;
+
+  --mv-text: #594333;
+  --mv-heading: #3e2c23;
+  --mv-muted: #947b67;
+
+  --mv-primary: #79543c;
+  --mv-primary-hover: #65432f;
+
+  --mv-border: #e6d5c2;
+  --mv-shadow: 0 5px 22px rgba(87, 58, 37, 0.08);
+  --mv-radius: 16px;
+
+  --mv-danger: #b94e43;
+  --mv-success: #397b56;
+  --mv-warning: #a66b24;
+
+  --mv-overlay: rgba(62, 44, 35, 0.48);
+  --mv-hover: #ead8c3;
+
+  color: var(--mv-text);
+  background: var(--mv-bg);
+}
+
+/* Cappuccino buttons */
+.medivault-mobile[data-theme="cappuccino"] .primary-button,
+.medivault-mobile.mobile-layout[data-theme="cappuccino"] .primary-button,
+.medivault-mobile .mobile-layout[data-theme="cappuccino"] .primary-button {
+  color: #fffaf3;
+  background: #79543c;
+}
+
+.medivault-mobile[data-theme="cappuccino"] .primary-button:hover,
+.medivault-mobile.mobile-layout[data-theme="cappuccino"] .primary-button:hover,
+.medivault-mobile .mobile-layout[data-theme="cappuccino"] .primary-button:hover {
+  background: #65432f;
+}
+
+/* Cappuccino navigation */
+.medivault-mobile[data-theme="cappuccino"] .mv-bottom-nav,
+.medivault-mobile.mobile-layout[data-theme="cappuccino"] .mv-bottom-nav,
+.medivault-mobile .mobile-layout[data-theme="cappuccino"] .mv-bottom-nav {
+  background: rgba(255, 250, 243, 0.97);
+  border-color: #e6d5c2;
+  box-shadow: 0 10px 35px rgba(87, 58, 37, 0.13);
+}
+
+.medivault-mobile[data-theme="cappuccino"] .mv-nav-item,
+.medivault-mobile.mobile-layout[data-theme="cappuccino"] .mv-nav-item,
+.medivault-mobile .mobile-layout[data-theme="cappuccino"] .mv-nav-item {
+  color: #947b67;
+}
+
+.medivault-mobile[data-theme="cappuccino"] .mv-nav-item.is-active,
+.medivault-mobile.mobile-layout[data-theme="cappuccino"] .mv-nav-item.is-active,
+.medivault-mobile .mobile-layout[data-theme="cappuccino"] .mv-nav-item.is-active {
+  color: #79543c;
+  background: #f1e3d2;
+}
+
+/* Cappuccino theme toggle */
+.medivault-mobile[data-theme="cappuccino"] .mobile-theme-toggle,
+.medivault-mobile.mobile-layout[data-theme="cappuccino"] .mobile-theme-toggle,
+.medivault-mobile .mobile-layout[data-theme="cappuccino"] .mobile-theme-toggle {
+  color: #3e2c23;
+  background: #fffaf3;
+  border-color: #e6d5c2;
+}
+
+/* Cappuccino form controls */
+.medivault-mobile[data-theme="cappuccino"] input,
+.medivault-mobile[data-theme="cappuccino"] select,
+.medivault-mobile[data-theme="cappuccino"] textarea,
+.medivault-mobile.mobile-layout[data-theme="cappuccino"] input,
+.medivault-mobile.mobile-layout[data-theme="cappuccino"] select,
+.medivault-mobile.mobile-layout[data-theme="cappuccino"] textarea,
+.medivault-mobile .mobile-layout[data-theme="cappuccino"] input,
+.medivault-mobile .mobile-layout[data-theme="cappuccino"] select,
+.medivault-mobile .mobile-layout[data-theme="cappuccino"] textarea {
+  color: var(--mv-text);
+  background: var(--mv-input-bg);
+  border-color: var(--mv-border);
+}
+
+.medivault-mobile[data-theme="cappuccino"] option,
+.medivault-mobile.mobile-layout[data-theme="cappuccino"] option,
+.medivault-mobile .mobile-layout[data-theme="cappuccino"] option {
+  color: #594333;
+  background: #fffaf3;
+}
+
+/* =========================================
+   GLOBAL RESET
+========================================= */
+
+.medivault-mobile *,
+.medivault-mobile *::before,
+.medivault-mobile *::after {
+  box-sizing: border-box;
+}
+
+.medivault-mobile,
+.medivault-mobile *,
+.medivault-mobile *::before,
+.medivault-mobile *::after {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.medivault-mobile button,
+.medivault-mobile input,
+.medivault-mobile select,
+.medivault-mobile textarea {
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+.medivault-mobile button {
+  cursor: pointer;
+}
+
+.medivault-mobile button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.medivault-mobile a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.medivault-mobile button:focus-visible,
+.medivault-mobile a:focus-visible,
+.medivault-mobile input:focus-visible,
+.medivault-mobile select:focus-visible,
+.medivault-mobile textarea:focus-visible {
+  outline: 2px solid var(--mv-primary);
+  outline-offset: 3px;
+}
+
+/* =========================================
+   TYPOGRAPHY
+========================================= */
+
+.medivault-mobile h1,
+.medivault-mobile h2,
+.medivault-mobile h3,
+.medivault-mobile h4,
+.medivault-mobile h5,
+.medivault-mobile h6 {
+  margin-top: 0;
+  color: var(--mv-heading);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.medivault-mobile h1 {
+  font-size: 25px;
+  font-weight: 750;
+  line-height: 1.25;
+  letter-spacing: -0.8px;
+}
+
+.medivault-mobile h2 {
+  font-size: 20px;
+  letter-spacing: -0.5px;
+}
+
+.medivault-mobile h3 {
+  font-size: 16px;
+}
+
+.medivault-mobile h4 {
+  font-size: 14px;
+}
+
+.medivault-mobile p {
+  color: var(--mv-text);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.medivault-mobile small {
+  color: var(--mv-muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.medivault-mobile strong,
+.medivault-mobile b {
+  font-weight: 650;
+}
+
+.medivault-mobile label {
+  color: var(--mv-text);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.medivault-mobile .muted {
+  color: var(--mv-muted);
+}
+
+.medivault-mobile .eyebrow {
+  color: var(--mv-primary);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* =========================================
+   GLOBAL PAGE LAYOUT
+========================================= */
+
+.medivault-mobile,
+.medivault-mobile .mobile-layout,
+.medivault-mobile .mobile-main {
+  color: var(--mv-text);
+  background-color: var(--mv-bg);
+}
+
+.medivault-mobile .mobile-layout {
+  position: relative;
+  min-height: 100dvh;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.medivault-mobile .mobile-main {
+  min-height: 100dvh;
+  padding-bottom: calc(104px + env(safe-area-inset-bottom));
+}
+
+/* =========================================
+   REUSABLE CARDS
+========================================= */
+
+.medivault-mobile .mobile-card,
+.medivault-mobile .card,
+.medivault-mobile .section-card,
+.medivault-mobile .content-card,
+.medivault-mobile .info-card,
+.medivault-mobile .stat-card,
+.medivault-mobile .auth-card,
+.medivault-mobile .register-card,
+.medivault-mobile .mm-card,
+.medivault-mobile .mrecords-card,
+.medivault-mobile .ma-card,
+.medivault-mobile .mdashboard-card {
+  color: var(--mv-text);
+  background: var(--mv-surface);
+  border: 1px solid var(--mv-border);
+  border-radius: var(--mv-radius);
+  box-shadow: var(--mv-shadow);
+}
+
+/* Soft surfaces */
+
+.medivault-mobile .soft-bg,
+.medivault-mobile .section-header,
+.medivault-mobile .filter-bar,
+.medivault-mobile .search-container,
+.medivault-mobile .empty-state,
+.medivault-mobile .stat-box {
+  color: var(--mv-text);
+  background: var(--mv-surface-soft);
+  border-color: var(--mv-border);
+}
+
+/* =========================================
+   INPUTS AND FORMS
+========================================= */
+
+.medivault-mobile input,
+.medivault-mobile select,
+.medivault-mobile textarea {
+  width: 100%;
+  min-width: 0;
+
+  color: var(--mv-text);
+  background: var(--mv-input-bg);
+
+  border: 1px solid var(--mv-border);
+  border-radius: 11px;
+  outline: none;
+
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.medivault-mobile input,
+.medivault-mobile select {
+  min-height: 42px;
+  padding: 0 12px;
+}
+
+.medivault-mobile textarea {
+  min-height: 90px;
+  padding: 11px 12px;
+  resize: vertical;
+}
+
+.medivault-mobile input::placeholder,
+.medivault-mobile textarea::placeholder {
+  color: var(--mv-muted);
+  opacity: 0.8;
+}
+
+.medivault-mobile input:focus,
+.medivault-mobile select:focus,
+.medivault-mobile textarea:focus {
+  color: var(--mv-text);
+  background: var(--mv-input-bg);
+  border-color: var(--mv-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--mv-primary) 15%, transparent);
+}
+
+.medivault-mobile input:disabled,
+.medivault-mobile select:disabled,
+.medivault-mobile textarea:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.medivault-mobile input[type="checkbox"],
+.medivault-mobile input[type="radio"] {
+  width: auto;
+  accent-color: var(--mv-primary);
+}
+
+.medivault-mobile input[type="date"],
+.medivault-mobile input[type="time"] {
+  color-scheme: inherit;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.medivault-mobile button {
+  font-weight: 600;
+}
+
+.medivault-mobile .primary-button {
+  color: #ffffff;
+  background: #0879c9;
+  border: none;
+  border-radius: 11px;
+  font-size: 13px;
+  font-weight: 650;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.medivault-mobile .primary-button:hover {
+  background: #075fa5;
+}
+
+.medivault-mobile .primary-button:active {
+  transform: scale(0.98);
+}
+
+.medivault-mobile .primary-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+/* =========================================
+   STATUS MESSAGES
+========================================= */
+
+.medivault-mobile .error-message,
+.medivault-mobile .success-message,
+.medivault-mobile .warning-message {
+  padding: 11px 13px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-size: 12px;
+}
+
+.medivault-mobile .error-message {
+  color: var(--mv-danger);
+  background: color-mix(in srgb, var(--mv-danger) 9%, var(--mv-surface));
+  border-color: color-mix(in srgb, var(--mv-danger) 25%, transparent);
+}
+
+.medivault-mobile .success-message {
+  color: var(--mv-success);
+  background: color-mix(in srgb, var(--mv-success) 10%, var(--mv-surface));
+  border-color: color-mix(in srgb, var(--mv-success) 25%, transparent);
+}
+
+.medivault-mobile .warning-message {
+  color: var(--mv-warning);
+  background: color-mix(in srgb, var(--mv-warning) 10%, var(--mv-surface));
+  border-color: color-mix(in srgb, var(--mv-warning) 25%, transparent);
+}
+
+/* =========================================
+   FLOATING BOTTOM NAVIGATION
+   Uses the new mv-nav-* component classes
+========================================= */
+
+.medivault-mobile .mv-bottom-nav {
+  position: fixed;
+  z-index: 140;
+
+  left: 50%;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: center;
+  gap: 3px;
+
+  width: calc(100% - 28px);
+  max-width: 540px;
+  min-height: 68px;
+
+  padding: 7px 6px;
+
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid #e8edf4;
+  border-radius: 22px;
+
+  box-shadow: 0 10px 35px rgba(22, 43, 70, 0.12);
+
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.medivault-mobile .mv-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+
+  min-width: 0;
+  min-height: 52px;
+  padding: 4px 2px;
+
+  color: #8491a3;
+  background: transparent;
+  border-radius: 15px;
+
+  text-decoration: none;
+  transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.medivault-mobile .mv-nav-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 31px;
+  height: 27px;
+}
+
+.medivault-mobile .mv-nav-icon svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  stroke-width: 1.9;
+}
+
+.medivault-mobile .mv-nav-label {
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.medivault-mobile .mv-nav-item.is-active {
+  color: #0879c9;
+  background: #edf6fd;
+  font-weight: 700;
+}
+
+.medivault-mobile .mv-nav-item:active {
+  transform: scale(0.95);
+}
+
+/* Dark navigation */
+
+.medivault-mobile .mobile-layout[data-theme="dark"] .mv-bottom-nav {
+  background: rgba(17, 17, 17, 0.96);
+  border-color: #292929;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.45);
+}
+
+.medivault-mobile .mobile-layout[data-theme="dark"] .mv-nav-item {
+  color: #929292;
+}
+
+.medivault-mobile .mobile-layout[data-theme="dark"] .mv-nav-item.is-active {
+  color: #69bafa;
+  background: #192b3b;
+}
+
+/* =========================================
+   THEME TOGGLE
+========================================= */
+
+.medivault-mobile .mobile-theme-toggle {
+  position: fixed;
+  top: calc(12px + env(safe-area-inset-top));
+  right: 14px;
+  z-index: 120;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 38px;
+  height: 38px;
+
+  color: var(--mv-text);
+  background: var(--mv-surface);
+  border: 1px solid var(--mv-border);
+  border-radius: 50%;
+  box-shadow: var(--mv-shadow);
+
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.medivault-mobile .mobile-theme-toggle:active {
+  transform: scale(0.96);
+}
+
+.medivault-mobile .mobile-theme-toggle svg {
+  color: var(--mv-primary);
+}
+
+/* =========================================
+   COMING SOON
+========================================= */
+
+.medivault-mobile .mobile-coming-soon {
+  min-height: 60vh;
+  padding: 30px 20px;
+  color: var(--mv-text);
+  background: var(--mv-bg);
+}
+
+/* =========================================
+   LOGIN AND REGISTER
+========================================= */
+
+.medivault-mobile .auth-page,
+.medivault-mobile .register-page {
+  display: flex;
+  align-items: stretch;
+  min-height: 100dvh;
+  color: var(--mv-text);
+  background: var(--mv-bg);
+}
+
+.medivault-mobile .auth-brand {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 48px;
+  color: #ffffff;
+  background: #0879c9;
+}
+
+.medivault-mobile .auth-form-section {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 22px;
+}
+
+.medivault-mobile .auth-card,
+.medivault-mobile .register-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 32px;
+}
+
+.medivault-mobile .auth-card h2,
+.medivault-mobile .register-card h2 {
+  margin: 10px 0;
+  color: var(--mv-heading);
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.medivault-mobile .auth-card form,
+.medivault-mobile .register-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.medivault-mobile .auth-card label,
+.medivault-mobile .register-card label {
+  color: var(--mv-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.medivault-mobile .auth-card input,
+.medivault-mobile .register-card input,
+.medivault-mobile .register-card select {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 13px;
+}
+
+.medivault-mobile .auth-card .primary-button,
+.medivault-mobile .register-card .primary-button {
+  min-height: 47px;
+  margin-top: 10px;
+}
+
+.medivault-mobile .auth-switch {
+  margin-top: 22px;
+  color: var(--mv-muted);
+  text-align: center;
+  font-size: 13px;
+}
+
+.medivault-mobile .auth-switch a,
+.medivault-mobile .back-link {
+  color: var(--mv-primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.medivault-mobile .mobile-logo {
+  display: none;
+}
+
+/* =========================================
+   DARK MODE — SHARED COMPONENTS
+========================================= */
+
+.medivault-mobile .mobile-layout[data-theme="dark"] * {
+  scrollbar-color: #454545 #111111;
+}
+
+.medivault-mobile .mobile-layout[data-theme="dark"] .mobile-card,
+.medivault-mobile .mobile-layout[data-theme="dark"] .card,
+.medivault-mobile .mobile-layout[data-theme="dark"] .section-card,
+.medivault-mobile .mobile-layout[data-theme="dark"] .content-card,
+.medivault-mobile .mobile-layout[data-theme="dark"] .info-card,
+.medivault-mobile .mobile-layout[data-theme="dark"] .stat-card,
+.medivault-mobile .mobile-layout[data-theme="dark"] .auth-card,
+.medivault-mobile .mobile-layout[data-theme="dark"] .register-card,
+.medivault-mobile .mobile-layout[data-theme="dark"] .mm-card,
+.medivault-mobile .mobile-layout[data-theme="dark"] .mrecords-card,
+.medivault-mobile .mobile-layout[data-theme="dark"] .ma-card,
+.medivault-mobile .mobile-layout[data-theme="dark"] .mdashboard-card {
+  color: var(--mv-text);
+  background: var(--mv-surface);
+  border-color: var(--mv-border);
+  box-shadow: var(--mv-shadow);
+}
+
+.medivault-mobile .mobile-layout[data-theme="dark"] .soft-bg,
+.medivault-mobile .mobile-layout[data-theme="dark"] .section-header,
+.medivault-mobile .mobile-layout[data-theme="dark"] .filter-bar,
+.medivault-mobile .mobile-layout[data-theme="dark"] .search-container,
+.medivault-mobile .mobile-layout[data-theme="dark"] .empty-state,
+.medivault-mobile .mobile-layout[data-theme="dark"] .stat-box {
+  color: var(--mv-text);
+  background: var(--mv-surface-soft);
+  border-color: var(--mv-border);
+}
+
+.medivault-mobile .mobile-layout[data-theme="dark"] input,
+.medivault-mobile .mobile-layout[data-theme="dark"] select,
+.medivault-mobile .mobile-layout[data-theme="dark"] textarea {
+  color: var(--mv-text);
+  background: var(--mv-input-bg);
+  border-color: var(--mv-border);
+}
+
+.medivault-mobile .mobile-layout[data-theme="dark"] input::placeholder,
+.medivault-mobile .mobile-layout[data-theme="dark"] textarea::placeholder {
+  color: var(--mv-muted);
+}
+
+.medivault-mobile .mobile-layout[data-theme="dark"] option {
+  color: var(--mv-text);
+  background: var(--mv-surface);
+}
+
+.medivault-mobile .mobile-layout[data-theme="dark"] .dropdown,
+.medivault-mobile .mobile-layout[data-theme="dark"] .dropdown-menu,
+.medivault-mobile .mobile-layout[data-theme="dark"] .menu,
+.medivault-mobile .mobile-layout[data-theme="dark"] .popover,
+.medivault-mobile .mobile-layout[data-theme="dark"] .context-menu {
+  color: var(--mv-text);
+  background: var(--mv-surface);
+  border-color: var(--mv-border);
+  box-shadow: var(--mv-shadow);
+}
+
+.medivault-mobile .mobile-layout[data-theme="dark"] .modal,
+.medivault-mobile .mobile-layout[data-theme="dark"] .modal-content,
+.medivault-mobile .mobile-layout[data-theme="dark"] .modal-card,
+.medivault-mobile .mobile-layout[data-theme="dark"] .dialog,
+.medivault-mobile .mobile-layout[data-theme="dark"] .confirmation-modal {
+  color: var(--mv-text);
+  background: var(--mv-surface);
+  border-color: var(--mv-border);
+}
+
+.medivault-mobile .mobile-layout[data-theme="dark"] .modal-overlay,
+.medivault-mobile .mobile-layout[data-theme="dark"] .overlay,
+.medivault-mobile .mobile-layout[data-theme="dark"] .backdrop {
+  background: var(--mv-overlay);
+}
+
+.medivault-mobile .mobile-layout[data-theme="dark"] table,
+.medivault-mobile .mobile-layout[data-theme="dark"] thead,
+.medivault-mobile .mobile-layout[data-theme="dark"] tbody,
+.medivault-mobile .mobile-layout[data-theme="dark"] tr,
+.medivault-mobile .mobile-layout[data-theme="dark"] td,
+.medivault-mobile .mobile-layout[data-theme="dark"] th {
+  color: var(--mv-text);
+  border-color: var(--mv-border);
+}
+
+.medivault-mobile .mobile-layout[data-theme="dark"] th {
+  background: var(--mv-surface-soft);
+}
+
+.medivault-mobile .mobile-layout[data-theme="dark"] a {
+  color: var(--mv-primary);
+}
+
+.medivault-mobile .mobile-layout[data-theme="dark"] .list-item:hover,
+.medivault-mobile .mobile-layout[data-theme="dark"] .menu-item:hover {
+  background: var(--mv-hover);
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+  .medivault-mobile .auth-page,
+  .medivault-mobile .register-page {
+    align-items: center;
+    justify-content: center;
+    padding: 22px 16px;
+  }
+
+  .medivault-mobile .auth-brand {
+    display: none;
+  }
+
+  .medivault-mobile .auth-form-section {
+    width: 100%;
+    padding: 0;
+  }
+
+  .medivault-mobile .auth-card,
+  .medivault-mobile .register-card {
+    max-width: 460px;
+    padding: 25px 21px;
+  }
+
+  .medivault-mobile .mobile-logo {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 30px;
+    color: var(--mv-primary);
+    font-size: 20px;
+    font-weight: 700;
+  }
+}
+
+@media (max-width: 360px) {
+  .medivault-mobile .mv-bottom-nav {
+    width: calc(100% - 16px);
+    min-height: 64px;
+    padding-inline: 3px;
+  }
+
+  .medivault-mobile .mv-nav-item {
+    gap: 3px;
+  }
+
+  .medivault-mobile .mv-nav-label {
+    font-size: 8px;
+  }
+
+  .medivault-mobile .mv-nav-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+@media (min-width: 700px) {
+  .medivault-mobile .mv-bottom-nav {
+    bottom: 18px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .medivault-mobile *,
+  .medivault-mobile *::before,
+  .medivault-mobile *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

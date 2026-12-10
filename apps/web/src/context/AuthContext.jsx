@@ -7,17 +7,35 @@ import {
   useState,
 } from "react";
 
+import { Capacitor } from "@capacitor/core";
 import api from "../services/api";
 
 const AuthContext = createContext(null);
+
+const getTokenStorage = () => {
+  return Capacitor.isNativePlatform()
+    ? localStorage
+    : sessionStorage;
+};
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  // Fetch the latest logged-in user details.
+  const getToken = () => {
+    return getTokenStorage().getItem("medivault_token");
+  };
+
+  const saveToken = (token) => {
+    getTokenStorage().setItem("medivault_token", token);
+  };
+
+  const removeToken = () => {
+    getTokenStorage().removeItem("medivault_token");
+  };
+
   const refreshUser = useCallback(async () => {
-    const token = sessionStorage.getItem("medivault_token");
+    const token = getToken();
 
     if (!token) {
       setUser(null);
@@ -34,7 +52,7 @@ export const AuthProvider = ({ children }) => {
       return updatedUser;
     } catch (error) {
       if (error.response?.status === 401) {
-        sessionStorage.removeItem("medivault_token");
+        removeToken();
         setUser(null);
       }
 
@@ -42,11 +60,10 @@ export const AuthProvider = ({ children }) => {
     }
   }, []);
 
-  // Verify authentication when the application loads.
   useEffect(() => {
     const verifyUser = async () => {
       try {
-        const token = sessionStorage.getItem("medivault_token");
+        const token = getToken();
 
         if (!token) {
           setUser(null);
@@ -55,7 +72,10 @@ export const AuthProvider = ({ children }) => {
 
         await refreshUser();
       } catch (error) {
-        console.error("Authentication verification failed:", error);
+        console.error(
+          "Authentication verification failed:",
+          error
+        );
       } finally {
         setLoading(false);
       }
@@ -64,29 +84,30 @@ export const AuthProvider = ({ children }) => {
     verifyUser();
   }, [refreshUser]);
 
-  // Login
   const login = async (credentials) => {
-    const response = await api.post("/auth/login", credentials);
+    const response = await api.post(
+      "/auth/login",
+      credentials
+    );
 
-    sessionStorage.setItem("medivault_token", response.data.token);
-
+    saveToken(response.data.token);
     setUser(response.data.user);
 
     return response.data;
   };
 
-  // Registration
   const register = async (details) => {
-    const response = await api.post("/auth/register", details);
+    const response = await api.post(
+      "/auth/register",
+      details
+    );
 
-    sessionStorage.setItem("medivault_token", response.data.token);
-
+    saveToken(response.data.token);
     setUser(response.data.user);
 
     return response.data;
   };
 
-  // Update user details in application state.
   const updateUser = useCallback((updatedDetails) => {
     setUser((previousUser) => {
       if (!previousUser) return previousUser;
@@ -98,9 +119,8 @@ export const AuthProvider = ({ children }) => {
     });
   }, []);
 
-  // Logout
   const logout = useCallback(() => {
-    sessionStorage.removeItem("medivault_token");
+    removeToken();
     setUser(null);
   }, []);
 

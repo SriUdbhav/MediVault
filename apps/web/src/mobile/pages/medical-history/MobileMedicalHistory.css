@@ -1,0 +1,869 @@
+
+.mmh-page {
+  min-height: 100%;
+  background: #f5f8fd;
+  color: #263c59;
+  font-family: inherit;
+  padding-bottom: 20px;
+}
+
+.mmh-page * {
+  box-sizing: border-box;
+}
+
+.mmh-header {
+  height: 65px;
+  padding: 0 17px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: #fff;
+  border-bottom: 1px solid #e9eef5;
+}
+
+.mmh-back,
+.mmh-refresh {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid #e7edf5;
+  border-radius: 11px;
+  background: #fff;
+  color: #526b8a;
+  cursor: pointer;
+}
+
+.mmh-back:active,
+.mmh-refresh:active {
+  background: #edf4ff;
+}
+
+.mmh-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+
+.mmh-brand-icon {
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: #eaf2ff;
+  color: #3476dc;
+}
+
+.mmh-brand strong,
+.mmh-brand span {
+  display: block;
+}
+
+.mmh-brand strong {
+  color: #29476d;
+  font-size: 14px;
+}
+
+.mmh-brand span {
+  margin-top: 3px;
+  color: #8797ad;
+  font-size: 10px;
+}
+
+.mmh-refresh:disabled {
+  opacity: 0.5;
+}
+
+.mmh-spinning {
+  animation: mmh-spin 1s linear infinite;
+}
+
+.mmh-main {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 20px 15px 12px;
+}
+
+.mmh-intro {
+  padding: 23px 21px;
+  border: 1px solid #e7edf7;
+  border-radius: 15px;
+  background: #fff;
+}
+
+.mmh-eyebrow {
+  color: #4780d0;
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 1.4px;
+}
+
+.mmh-intro h1 {
+  margin: 9px 0 7px;
+  color: #263f61;
+  font-size: 25px;
+  line-height: 1.2;
+}
+
+.mmh-intro p {
+  margin: 0;
+  color: #8292a9;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.mmh-intro-meta {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 15px;
+  color: #5780b4;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.mmh-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  margin: 14px 0;
+}
+
+.mmh-stat {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 13px 11px;
+  border: 1px solid #e9eef6;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.mmh-stat-icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+}
+
+.mmh-stat-icon.record {
+  background: #edf3ff;
+  color: #3978d5;
+}
+
+.mmh-stat-icon.medicine {
+  background: #eaf8f1;
+  color: #26956a;
+}
+
+.mmh-stat-icon.appointment {
+  background: #fff4e8;
+  color: #d58a36;
+}
+
+.mmh-stat span {
+  display: block;
+  margin-bottom: 4px;
+  color: #8797ab;
+  font-size: 10px;
+}
+
+.mmh-stat strong {
+  color: #29486d;
+  font-size: 21px;
+}
+
+.mmh-timeline-section {
+  padding: 19px 15px;
+  border: 1px solid #e8edf5;
+  border-radius: 15px;
+  background: #fff;
+}
+
+.mmh-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 17px;
+}
+
+.mmh-section-heading h2 {
+  margin: 0 0 5px;
+  color: #2b4668;
+  font-size: 17px;
+}
+
+.mmh-section-heading p {
+  margin: 0;
+  color: #8b9bb0;
+  font-size: 10px;
+}
+
+.mmh-event-count {
+  flex-shrink: 0;
+  padding: 6px 9px;
+  border-radius: 20px;
+  background: #edf4ff;
+  color: #3976cb;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.mmh-search {
+  height: 43px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 12px;
+  border: 1px solid #e6ebf3;
+  border-radius: 9px;
+  color: #91a0b3;
+}
+
+.mmh-search:focus-within {
+  border-color: #8db4ee;
+}
+
+.mmh-search input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #344d6d;
+  font: inherit;
+  font-size: 11px;
+}
+
+.mmh-search input::placeholder {
+  color: #9aa8ba;
+}
+
+.mmh-filter-heading {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 17px 0 9px;
+  color: #8292a8;
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.mmh-filters {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+}
+
+.mmh-filters::-webkit-scrollbar {
+  display: none;
+}
+
+.mmh-filters button {
+  flex-shrink: 0;
+  padding: 8px 11px;
+  border: 1px solid #e7edf5;
+  border-radius: 8px;
+  background: #fff;
+  color: #71839b;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mmh-filters button.active {
+  border-color: #dce8fa;
+  background: #edf4ff;
+  color: #3476d8;
+}
+
+.mmh-timeline {
+  position: relative;
+  margin-top: 21px;
+  padding-left: 4px;
+}
+
+.mmh-timeline::before {
+  position: absolute;
+  top: 18px;
+  bottom: 25px;
+  left: 19px;
+  width: 2px;
+  background: #e8edf5;
+  content: "";
+}
+
+.mmh-event {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.mmh-event:last-child {
+  margin-bottom: 0;
+}
+
+.mmh-marker {
+  z-index: 1;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 3px solid #fff;
+  border-radius: 50%;
+}
+
+.mmh-marker.record {
+  background: #e8f0ff;
+  color: #3476d8;
+}
+
+.mmh-marker.medicine {
+  background: #e5f7ee;
+  color: #26956a;
+}
+
+.mmh-marker.appointment {
+  background: #fff1df;
+  color: #d58a36;
+}
+
+.mmh-event-card {
+  min-width: 0;
+  flex: 1;
+  padding: 13px 12px;
+  border: 1px solid #e9eef5;
+  border-radius: 11px;
+  background: #fff;
+}
+
+.mmh-event-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 9px;
+}
+
+.mmh-type,
+.mmh-status {
+  display: inline-flex;
+  padding: 5px 8px;
+  border-radius: 20px;
+  font-size: 9px;
+  font-weight: 650;
+}
+
+.mmh-type.record {
+  background: #edf3ff;
+  color: #3476d8;
+}
+
+.mmh-type.medicine {
+  background: #eaf8f1;
+  color: #26956a;
+}
+
+.mmh-type.appointment {
+  background: #fff4e8;
+  color: #c98435;
+}
+
+.mmh-status {
+  background: #f0f3f7;
+  color: #748399;
+}
+
+.mmh-status.active,
+.mmh-status.upcoming,
+.mmh-status.uploaded {
+  background: #eaf7f0;
+  color: #27845f;
+}
+
+.mmh-status.completed {
+  background: #edf3ff;
+  color: #3975c5;
+}
+
+.mmh-status.paused,
+.mmh-status.cancelled {
+  background: #fff1ec;
+  color: #c36b51;
+}
+
+.mmh-event-card h3 {
+  margin: 0 0 5px;
+  color: #2d486a;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.mmh-subtitle {
+  color: #627c9e;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.mmh-description {
+  margin: 9px 0;
+  color: #8292a8;
+  font-size: 10px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.mmh-event-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #f0f3f8;
+}
+
+.mmh-event-footer > span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #8999ad;
+  font-size: 9px;
+  overflow-wrap: anywhere;
+}
+
+.mmh-event-footer button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 9px;
+  border: 1px solid #dce8fa;
+  border-radius: 7px;
+  background: #f1f6ff;
+  color: #3975c5;
+  font-size: 9px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.mmh-event-footer button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.mmh-state {
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.mmh-state p {
+  max-width: 300px;
+  color: #8a9ab0;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.mmh-spinner {
+  width: 30px;
+  height: 30px;
+  border: 3px solid #e5edf8;
+  border-top-color: #3978d5;
+  border-radius: 50%;
+  animation: mmh-spin 0.8s linear infinite;
+}
+
+@keyframes mmh-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.mmh-empty-icon {
+  width: 57px;
+  height: 57px;
+  display: grid;
+  place-items: center;
+  border-radius: 17px;
+  background: #edf4ff;
+  color: #3978d5;
+}
+
+.mmh-empty h3 {
+  margin: 13px 0 0;
+  color: #344f72;
+  font-size: 15px;
+}
+
+.mmh-empty button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 10px;
+  padding: 10px 13px;
+  border: 0;
+  border-radius: 8px;
+  background: #3476d8;
+  color: white;
+  font-size: 10px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.mmh-error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 11px;
+  border: 1px solid #f2d9d4;
+  border-radius: 9px;
+  background: #fff7f5;
+  color: #b65c4c;
+  font-size: 10px;
+}
+
+.mmh-error span {
+  min-width: 0;
+  flex: 1;
+}
+
+.mmh-error button {
+  border: 0;
+  background: transparent;
+  color: #3476d8;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.mmh-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 20px 10px;
+  color: #91a0b3;
+  font-size: 9px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+@media (min-width: 600px) {
+  .mmh-main {
+    padding: 25px 22px;
+  }
+
+  .mmh-stats {
+    gap: 14px;
+  }
+
+  .mmh-stat {
+    flex-direction: row;
+    align-items: center;
+    padding: 16px;
+  }
+
+  .mmh-timeline-section {
+    padding: 24px;
+  }
+}
+
+/* =========================================
+   MEDIVAULT — MEDICAL HISTORY
+   CAPPUCCINO THEME OVERRIDES
+========================================= */
+
+.mobile-layout[data-theme="cappuccino"] .mmh-page {
+  background: #f5ebdd;
+  color: #594333;
+}
+
+/* Header */
+
+.mobile-layout[data-theme="cappuccino"] .mmh-header {
+  background: #fffaf3;
+  border-color: #e6d5c2;
+}
+
+.mobile-layout[data-theme="cappuccino"] .mmh-back,
+.mobile-layout[data-theme="cappuccino"] .mmh-refresh {
+  background: #f8f0e5;
+  color: #79543c;
+  border-color: #e6d5c2;
+}
+
+.mobile-layout[data-theme="cappuccino"] .mmh-back:active,
+.mobile-layout[data-theme="cappuccino"] .mmh-refresh:active {
+  background: #efe1d1;
+}
+
+.mobile-layout[data-theme="cappuccino"] .mmh-brand strong {
+  color: #3e2c23;
+}
+
+.mobile-layout[data-theme="cappuccino"] .mmh-brand span {
+  color: #947b67;
+}
+
+.mobile-layout[data-theme="cappuccino"] .mmh-brand-icon {
+  background: #ead8c3;
+  color: #79543c;
+}
+
+/* Main introduction */
+
+.mobile-layout[data-theme="cappuccino"] .mmh-intro {
+  background: #fffaf3;
+  border-color: #e6d5c2;
+}
+
+.mobile-layout[data-theme="cappuccino"] .mmh-eyebrow {
+  color: #946b49;
+}
+
+.mobile-layout[data-theme="cappuccino"] .mmh-intro h1 {
+  color: #3e2c23;
+}
+
+.mobile-layout[data-theme="cappuccino"] .mmh-intro p {
+  color: #947b67;
+}
+
+.mobile-layout[data-theme="cappuccino"] .mmh-intro-meta {
+  color: #79543c;
+}
+
+/* Statistics */
+
+.mobile-layout[data-theme="cappuccino"] .mmh-stat {
+  background: #fffaf3;
+  border-color: #e6d5c2;
+}
+
+.mobile-layout[data-theme="cappuccino"] .mmh-stat span {
+  color: #947b67;
+}
+
+.mobile-layout[data-theme="cappuccino"] .mmh-stat strong {
+  color: #3e2c23;
+}
+
+.mobile-layout[data-theme="cappuccino"] .mmh-stat-icon.record {
+  background: #eee1d1;
+  color: #79543c;
+}
+
+.mobile-layout[data-theme="cappuccino"] .mmh-stat-icon.medicine {
+  background: #e8eee0;
+  color: #63784e;
+}
+
+.mobile-layout[data-theme="cappuccino"] .mmh-stat-icon.appointment {
+  background: #f5e6d3;
+  color: #a87542;
+}
+
+/* Timeline section */
+
+.mobile-layout[data-theme="cappuccino"] .mmh-timeline-section {
+  background: #fffaf3;
+  border-color: #e6d5c2;
+}
+
+.mobile-layout[data-theme="cappuccino"] .mmh-section-heading h2 {
+  color: #3e2c23;
+}
+
+.mobile-layout[data-theme="cappuccino"] .mmh-section-heading p {
+  color: #947b67;
+}
+
+.mobile-layout[data-theme="cappuccino"] .mmh-event-count {
+  background: #efe1d1;
+  color: #79543c;
+}
+
+/* Search */
+
+.mobile-layout[data-theme="cappuccino"] .mmh-search {
+  background: #f8f0e5;
+  border-color: #e6d5c2;
+  color: #947b67;
+}
+
+.mobile-layout[data-theme="cappuccino"] .mmh-search:focus-within {
+  border-color: #b58b68;
+}
+
+.mobile-layout[data-theme="cappuccino"] .mmh-search input {
+  color: #594333;
+}
+
+.mobile-layout[data-theme="cappuccino"] .mmh-search input::placeholder {
+  color: #a58e78;
+}
+
+/* Filters */
+
+.mobile-layout[data-theme="cappuccino"] .mmh-filter-heading {
+  color: #947b67;
+}
+
+.mobile-layout[data-theme="cappuccino"] .mmh-filters button {
+  background: #f8f0e5;
+  border-color: #e6d5c2;
+  color: #795f49;
+}
+
+.mobile-layout[data-theme="cappuccino"] .mmh-filters button.active {
+  background: #79543c;
+  border-color: #79543c;
+  color: #fffaf3;
+}
+
+/* Timeline connector */
+
+.mobile-layout[data-theme="cappuccino"] .mmh-timeline::before {
+  background: #e6d5c2;
+}
+
+.mobile-layout[data-theme="cappuccino"] .mmh-marker {
+  border-color: #fffaf3;
+}
+
+.mobile-layout[data-theme="cappuccino"] .mmh-marker.record {
+  background: #eee1d1;
+  color: #79543c;
+}
+
+.mobile-layout[data-theme="cappuccino"] .mmh-marker.medicine {
+  background: #e8eee0;
+  color: #63784e;
+}
+
+.mobile-layout[data-theme="cappuccino"] .mmh-marker.appointment {
+  background: #f5e6d3;
+  color: #a87542;
+}
+
+/* Timeline cards */
+
+.mobile-layout[data-theme="cappuccino"] .mmh-event-card {
+  background: #fffaf3;
+  border-color: #e6d5c2;
+}
+
+.mobile-layout[data-theme="cappuccino"] .mmh-event-card h3 {
+  color: #3e2c23;
+}
+
+.mobile-layout[data-theme="cappuccino"] .mmh-subtitle {
+  color: #795f49;
+}
+
+.mobile-layout[data-theme="cappuccino"] .mmh-description {
+  color: #947b67;
+}
+
+.mobile-layout[data-theme="cappuccino"] .mmh-event-footer {
+  border-color: #eee1d1;
+}
+
+.mobile-layout[data-theme="cappuccino"] .mmh-event-footer > span {
+  color: #947b67;
+}
+
+.mobile-layout[data-theme="cappuccino"] .mmh-event-footer button {
+  background: #efe1d1;
+  border-color: #e6d5c2;
+  color: #79543c;
+}
+
+/* Status badges */
+
+.mobile-layout[data-theme="cappuccino"] .mmh-status {
+  background: #efe7dc;
+  color: #795f49;
+}
+
+.mobile-layout[data-theme="cappuccino"] .mmh-status.active,
+.mobile-layout[data-theme="cappuccino"] .mmh-status.upcoming,
+.mobile-layout[data-theme="cappuccino"] .mmh-status.uploaded {
+  background: #e8eee0;
+  color: #63784e;
+}
+
+.mobile-layout[data-theme="cappuccino"] .mmh-status.completed {
+  background: #eee1d1;
+  color: #79543c;
+}
+
+.mobile-layout[data-theme="cappuccino"] .mmh-status.paused,
+.mobile-layout[data-theme="cappuccino"] .mmh-status.cancelled {
+  background: #f5e5db;
+  color: #a45f45;
+}
+
+/* Loading and empty states */
+
+.mobile-layout[data-theme="cappuccino"] .mmh-state p {
+  color: #947b67;
+}
+
+.mobile-layout[data-theme="cappuccino"] .mmh-spinner {
+  border-color: #e6d5c2;
+  border-top-color: #79543c;
+}
+
+.mobile-layout[data-theme="cappuccino"] .mmh-empty-icon {
+  background: #efe1d1;
+  color: #79543c;
+}
+
+.mobile-layout[data-theme="cappuccino"] .mmh-empty h3 {
+  color: #3e2c23;
+}
+
+.mobile-layout[data-theme="cappuccino"] .mmh-empty button {
+  background: #79543c;
+  color: #fffaf3;
+}
+
+/* Error message */
+
+.mobile-layout[data-theme="cappuccino"] .mmh-error {
+  background: #f8eee5;
+  border-color: #ead3c3;
+  color: #a45f45;
+}
+
+.mobile-layout[data-theme="cappuccino"] .mmh-error button {
+  color: #79543c;
+}
+
+/* Footer */
+
+.mobile-layout[data-theme="cappuccino"] .mmh-footer {
+  color: #947b67;
+}

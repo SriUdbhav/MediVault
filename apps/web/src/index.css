@@ -233,3 +233,17 @@ form input:focus, form select:focus {
     padding: 25px;
   }
 }
+.mobile-dashboard {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .desktop-dashboard {
+    display: none !important;
+  }
+
+  .mobile-dashboard {
+    display: block;
+    width: 100%;
+  }
+}

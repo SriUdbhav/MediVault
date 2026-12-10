@@ -1,0 +1,170 @@
+
+/* =========================================
+   MEDIVAULT - PREMIUM MOBILE APP SHELL
+   Light | Dark | Cappuccino
+========================================= */
+
+/* Base layout — Light theme */
+
+.medivault-mobile .mobile-layout {
+  --layout-bg: #f5f8fc;
+  --layout-surface: #ffffff;
+  --layout-text: #172b4d;
+  --layout-heading: #14243b;
+  --layout-muted: #8290a4;
+  --layout-border: #e8eef5;
+  --layout-primary: #0879c9;
+  --layout-primary-hover: #0665aa;
+  --layout-input: #f8fafd;
+  --layout-hover: #eef5fc;
+  --layout-shadow: 0 5px 22px rgba(24, 52, 82, 0.055);
+
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: clip;
+
+  color: var(--layout-text);
+  background: var(--layout-bg);
+
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+
+  color-scheme: light;
+
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+/* Dark theme */
+
+.medivault-mobile .mobile-layout[data-theme="dark"] {
+  --layout-bg: #050505;
+  --layout-surface: #111111;
+  --layout-text: #edf2f8;
+  --layout-heading: #f5f7fa;
+  --layout-muted: #9ba6b5;
+  --layout-border: #292929;
+  --layout-primary: #58b2f5;
+  --layout-primary-hover: #7cc5fa;
+  --layout-input: #171717;
+  --layout-hover: #1c1c1c;
+  --layout-shadow: 0 5px 22px rgba(0, 0, 0, 0.25);
+
+  color-scheme: dark;
+}
+
+/* Cappuccino theme */
+
+.medivault-mobile .mobile-layout[data-theme="cappuccino"] {
+  --layout-bg: #f5ebdd;
+  --layout-surface: #fffaf3;
+  --layout-text: #594333;
+  --layout-heading: #3e2c23;
+  --layout-muted: #947b67;
+  --layout-border: #e6d5c2;
+  --layout-primary: #79543c;
+  --layout-primary-hover: #63432f;
+  --layout-input: #f8f0e5;
+  --layout-hover: #efe1d1;
+  --layout-shadow: 0 5px 22px rgba(91, 62, 40, 0.08);
+
+  color-scheme: light;
+}
+
+/* Main page area */
+
+.medivault-mobile .mobile-main {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: calc(108px + env(safe-area-inset-bottom));
+
+  background: var(--layout-bg);
+  color: var(--layout-text);
+
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+/* Floating theme control */
+
+.medivault-mobile .mobile-theme-toggle {
+  position: fixed;
+  top: calc(13px + env(safe-area-inset-top));
+  right: 15px;
+  z-index: 150;
+
+  display: grid;
+  place-items: center;
+
+  width: 40px;
+  height: 40px;
+  padding: 0;
+
+  color: var(--layout-text);
+  background: var(--layout-surface);
+  border: 1px solid var(--layout-border);
+  border-radius: 14px;
+
+  box-shadow: var(--layout-shadow);
+
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.medivault-mobile .mobile-theme-toggle:hover {
+  color: var(--layout-primary);
+  border-color: var(--layout-primary);
+}
+
+.medivault-mobile .mobile-theme-toggle:active {
+  transform: scale(0.94);
+}
+
+.medivault-mobile .mobile-theme-toggle svg {
+  color: var(--layout-primary);
+}
+
+/* Focus accessibility */
+
+.medivault-mobile .mobile-theme-toggle:focus-visible {
+  outline: 3px solid color-mix(
+    in srgb,
+    var(--layout-primary) 30%,
+    transparent
+  );
+  outline-offset: 3px;
+}
+
+/* Wider mobile and tablet screens */
+
+@media (min-width: 700px) {
+  .medivault-mobile .mobile-main {
+    max-width: 760px;
+    margin-inline: auto;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .medivault-mobile .mobile-layout,
+  .medivault-mobile .mobile-main,
+  .medivault-mobile .mobile-theme-toggle {
+    transition: none;
+  }
+}

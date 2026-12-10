@@ -1,21 +1,39 @@
 
 import axios from "axios";
+import { Capacitor } from "@capacitor/core";
+
+const API_BASE_URL = Capacitor.isNativePlatform()
+  ? "http://10.174.92.120:7000/api"
+  : "http://localhost:7000/api";
 
 const api = axios.create({
-  baseURL: "http://localhost:7000/api",
-  headers: {
-    "Content-Type": "application/json"
-  }
+  baseURL: API_BASE_URL,
+  timeout: 60000,
 });
 
-api.interceptors.request.use((config) => {
-  const token = sessionStorage.getItem("medivault_token");
+const getToken = () => {
+  const storage = Capacitor.isNativePlatform()
+    ? localStorage
+    : sessionStorage;
 
-  if (token) {
-    config.headers.Authorization = `Bearer ${token}`;
-  }
+  return storage.getItem("medivault_token");
+};
 
-  return config;
-});
+api.interceptors.request.use(
+  (config) => {
+    const token = getToken();
+
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`;
+    }
+
+    if (config.data instanceof FormData) {
+      delete config.headers["Content-Type"];
+    }
+
+    return config;
+  },
+  (error) => Promise.reject(error)
+);
 
 export default api;

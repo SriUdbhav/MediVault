@@ -1,0 +1,1108 @@
+﻿
+/* =========================================
+   MEDIVAULT — AI HEALTH ASSISTANT
+   Compact, polished mobile experience
+========================================= */
+
+.medivault-mobile .mobile-ai {
+  --ai-primary: var(--mv-primary, #0879c9);
+  --ai-bg: #f5f8fc;
+  --ai-surface: #ffffff;
+  --ai-soft: #edf5fc;
+  --ai-text: #253b58;
+  --ai-heading: #172b4d;
+  --ai-muted: #8290a4;
+  --ai-border: #e6edf5;
+  --ai-user: #0879c9;
+
+  width: 100%;
+  max-width: 760px;
+  height: calc(100dvh - 82px - env(safe-area-inset-bottom));
+  min-height: 420px;
+  margin: 0 auto;
+  padding: 14px 14px 9px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: var(--ai-text);
+  background: var(--ai-bg);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  box-sizing: border-box;
+}
+
+.medivault-mobile .mobile-ai *,
+.medivault-mobile .mobile-ai *::before,
+.medivault-mobile .mobile-ai *::after {
+  box-sizing: border-box;
+}
+
+/* Header */
+
+.medivault-mobile .mobile-ai-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-shrink: 0;
+  padding: 2px 0 12px;
+  border-bottom: 1px solid var(--ai-border);
+}
+
+.medivault-mobile .mobile-ai-brand {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.medivault-mobile .mobile-ai-avatar {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border: 1px solid rgba(8, 121, 201, 0.12);
+  border-radius: 13px;
+  background: linear-gradient(145deg, #e7f4ff, #f4f9ff);
+  color: var(--ai-primary);
+}
+
+.medivault-mobile .mobile-ai-avatar-sparkle {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 17px;
+  height: 17px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--ai-bg);
+  border-radius: 50%;
+  background: #ffffff;
+  color: #e5a33c;
+}
+
+.medivault-mobile .mobile-ai-heading {
+  min-width: 0;
+}
+
+.medivault-mobile .mobile-ai-eyebrow {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--ai-primary);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.95px;
+}
+
+.medivault-mobile .mobile-ai-header h1 {
+  margin: 0;
+  color: var(--ai-heading);
+  font-size: 16px;
+  font-weight: 750;
+  letter-spacing: -0.35px;
+  line-height: 1.3;
+}
+
+.medivault-mobile .mobile-ai-header p {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 0 0;
+  color: var(--ai-muted);
+  font-size: 10px;
+  line-height: 1.3;
+}
+
+.medivault-mobile .mobile-ai-status-dot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #20a875;
+  box-shadow: 0 0 0 3px rgba(32, 168, 117, 0.1);
+}
+
+.medivault-mobile .mobile-ai-new {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border: 1px solid var(--ai-border);
+  border-radius: 11px;
+  background: var(--ai-surface);
+  color: var(--ai-primary);
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.18s ease;
+}
+
+.medivault-mobile .mobile-ai-new:active {
+  transform: scale(0.95);
+  background: var(--ai-soft);
+}
+
+.medivault-mobile .mobile-ai-new:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Language toolbar */
+
+.medivault-mobile .mobile-ai-toolbar {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-shrink: 0;
+  padding: 10px 0;
+}
+
+.medivault-mobile .mobile-ai-language-wrap {
+  position: relative;
+}
+
+.medivault-mobile .mobile-ai-language {
+  min-height: 33px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 10px;
+  border: 1px solid var(--ai-border);
+  border-radius: 9px;
+  background: var(--ai-surface);
+  color: var(--ai-text);
+  font: inherit;
+  font-size: 10.5px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.medivault-mobile .mobile-ai-language > svg {
+  color: var(--ai-primary);
+}
+
+.medivault-mobile .mobile-ai-language.is-open {
+  border-color: var(--ai-primary);
+}
+
+.medivault-mobile .mobile-ai-language-chevron {
+  margin-left: 2px;
+  color: var(--ai-muted);
+  font-size: 15px;
+  line-height: 1;
+}
+
+.medivault-mobile .mobile-ai-toolbar-note {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--ai-muted);
+  font-size: 9px;
+}
+
+.medivault-mobile .mobile-ai-toolbar-note svg {
+  color: #20a875;
+}
+
+.medivault-mobile .mobile-ai-menu-dismiss {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  border: 0;
+  background: transparent;
+}
+
+.medivault-mobile .mobile-ai-language-menu {
+  position: absolute;
+  top: calc(100% + 7px);
+  left: 0;
+  z-index: 2;
+  width: 190px;
+  padding: 9px;
+  border: 1px solid var(--ai-border);
+  border-radius: 13px;
+  background: var(--ai-surface);
+  box-shadow: 0 12px 32px rgba(24, 48, 78, 0.15);
+}
+
+.medivault-mobile .mobile-ai-menu-title {
+  display: block;
+  padding: 5px 7px 8px;
+  color: var(--ai-muted);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+}
+
+.medivault-mobile .mobile-ai-language-menu > button {
+  width: 100%;
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ai-text);
+  text-align: left;
+  font: inherit;
+  font-size: 10.5px;
+  cursor: pointer;
+}
+
+.medivault-mobile .mobile-ai-language-menu > button > span:nth-child(2) {
+  flex: 1;
+}
+
+.medivault-mobile .mobile-ai-language-menu > button.selected {
+  background: var(--ai-soft);
+  color: var(--ai-primary);
+  font-weight: 700;
+}
+
+.medivault-mobile .mobile-ai-language-check {
+  font-size: 13px;
+  font-weight: 800;
+}
+
+/* Conversation area */
+
+.medivault-mobile .mobile-ai-conversation {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 13px 1px 17px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd8e8 transparent;
+}
+
+.medivault-mobile .mobile-ai-conversation::-webkit-scrollbar {
+  width: 3px;
+}
+
+.medivault-mobile .mobile-ai-conversation::-webkit-scrollbar-thumb {
+  border-radius: 5px;
+  background: #cbd8e8;
+}
+
+/* Welcome section */
+
+.medivault-mobile .mobile-ai-welcome {
+  padding: 18px 15px 15px;
+  border: 1px solid var(--ai-border);
+  border-radius: 16px;
+  background: var(--ai-surface);
+  box-shadow: 0 4px 15px rgba(25, 54, 88, 0.025);
+}
+
+.medivault-mobile .mobile-ai-welcome-icon {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 13px;
+  border-radius: 11px;
+  background: var(--ai-soft);
+  color: var(--ai-primary);
+}
+
+.medivault-mobile .mobile-ai-welcome-label {
+  color: var(--ai-primary);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.9px;
+}
+
+.medivault-mobile .mobile-ai-welcome h2 {
+  margin: 7px 0 6px;
+  color: var(--ai-heading);
+  font-size: 17px;
+  font-weight: 750;
+  letter-spacing: -0.4px;
+  line-height: 1.35;
+}
+
+.medivault-mobile .mobile-ai-welcome > p {
+  margin: 0;
+  color: var(--ai-muted);
+  font-size: 10.5px;
+  line-height: 1.6;
+}
+
+.medivault-mobile .mobile-ai-suggestions {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 15px;
+}
+
+.medivault-mobile .mobile-ai-suggestions button {
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 10px;
+  border: 1px solid var(--ai-border);
+  border-radius: 9px;
+  background: var(--ai-bg);
+  color: var(--ai-text);
+  text-align: left;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.medivault-mobile .mobile-ai-suggestions button svg {
+  flex-shrink: 0;
+  color: var(--ai-primary);
+  transform: rotate(45deg);
+}
+
+.medivault-mobile .mobile-ai-suggestions button:active {
+  border-color: var(--ai-primary);
+  background: var(--ai-soft);
+}
+
+/* Chat messages */
+
+.medivault-mobile .mobile-ai-message {
+  max-width: 94%;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.medivault-mobile .mobile-ai-message.bot-message {
+  align-self: flex-start;
+}
+
+.medivault-mobile .mobile-ai-message.user-message {
+  align-self: flex-end;
+}
+
+.medivault-mobile .mobile-ai-message-avatar {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border: 1px solid rgba(8, 121, 201, 0.1);
+  border-radius: 9px;
+  background: var(--ai-soft);
+  color: var(--ai-primary);
+}
+
+.medivault-mobile .mobile-ai-message-content {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.medivault-mobile .mobile-ai-message-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 3px;
+}
+
+.medivault-mobile .mobile-ai-sender {
+  color: var(--ai-heading);
+  font-size: 9.5px;
+  font-weight: 750;
+}
+
+.medivault-mobile .mobile-ai-message-time,
+.medivault-mobile .mobile-ai-user-time {
+  color: var(--ai-muted);
+  font-size: 8px;
+}
+
+.medivault-mobile .mobile-ai-user-time {
+  align-self: flex-end;
+  padding-right: 3px;
+}
+
+.medivault-mobile .mobile-ai-bubble {
+  padding: 11px 13px;
+  border: 1px solid var(--ai-border);
+  border-radius: 14px 14px 14px 4px;
+  background: var(--ai-surface);
+  color: var(--ai-text);
+  font-size: 11.5px;
+  font-weight: 450;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  box-shadow: 0 2px 8px rgba(30, 65, 110, 0.025);
+}
+
+.medivault-mobile .mobile-ai-message.user-message .mobile-ai-bubble {
+  border-color: var(--ai-user);
+  border-radius: 14px 14px 4px 14px;
+  background: var(--ai-user);
+  color: #ffffff;
+  box-shadow: 0 3px 9px rgba(8, 121, 201, 0.12);
+}
+
+.medivault-mobile .mobile-ai-read-button {
+  width: fit-content;
+  min-height: 25px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 7px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ai-muted);
+  font: inherit;
+  font-size: 9px;
+  cursor: pointer;
+}
+
+.medivault-mobile .mobile-ai-read-button:active,
+.medivault-mobile .mobile-ai-read-button.is-speaking {
+  background: var(--ai-soft);
+  color: var(--ai-primary);
+}
+
+/* Typing indicator */
+
+.medivault-mobile .mobile-ai-typing {
+  display: flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 8px;
+}
+
+.medivault-mobile .mobile-ai-typing-content {
+  min-height: 37px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 11px;
+  border: 1px solid var(--ai-border);
+  border-radius: 11px;
+  background: var(--ai-surface);
+  color: var(--ai-muted);
+  font-size: 9.5px;
+}
+
+.medivault-mobile .mobile-ai-dots {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.medivault-mobile .mobile-ai-dots i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ai-primary);
+  animation: mobile-ai-bounce 1s infinite ease-in-out;
+}
+
+.medivault-mobile .mobile-ai-dots i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.medivault-mobile .mobile-ai-dots i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes mobile-ai-bounce {
+  0%, 60%, 100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+
+  30% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+/* Error message */
+
+.medivault-mobile .mobile-ai-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid rgba(220, 85, 85, 0.2);
+  border-radius: 10px;
+  background: rgba(220, 85, 85, 0.07);
+  color: #b94d55;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.medivault-mobile .mobile-ai-error > svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.medivault-mobile .mobile-ai-error > span {
+  flex: 1;
+  min-width: 0;
+}
+
+.medivault-mobile .mobile-ai-error > button {
+  width: 23px;
+  height: 23px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* Bottom area */
+
+.medivault-mobile .mobile-ai-bottom {
+  position: relative;
+  z-index: 5;
+  flex-shrink: 0;
+  padding: 9px 0 2px;
+  border-top: 1px solid var(--ai-border);
+  background: var(--ai-bg);
+}
+
+.medivault-mobile .mobile-ai-disclaimer {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 6px;
+  margin: 0 2px 9px;
+  color: var(--ai-muted);
+  font-size: 8.5px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.medivault-mobile .mobile-ai-disclaimer svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: #20a875;
+}
+
+/* Recording status */
+
+.medivault-mobile .mobile-ai-recording {
+  min-height: 31px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 4px 8px;
+  color: #d45a5a;
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.medivault-mobile .mobile-ai-recording-pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e35b5b;
+  box-shadow: 0 0 0 4px rgba(227, 91, 91, 0.12);
+  animation: mobile-ai-pulse 1.2s infinite;
+}
+
+.medivault-mobile .mobile-ai-recording button {
+  margin-left: auto;
+  padding: 5px 10px;
+  border: 1px solid rgba(227, 91, 91, 0.25);
+  border-radius: 7px;
+  background: transparent;
+  color: #d45a5a;
+  font: inherit;
+  font-size: 9px;
+  cursor: pointer;
+}
+
+@keyframes mobile-ai-pulse {
+  50% {
+    box-shadow: 0 0 0 7px rgba(227, 91, 91, 0.04);
+  }
+}
+
+/* Composer */
+
+.medivault-mobile .mobile-ai-composer {
+  width: 100%;
+  min-height: 52px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 6px 5px 14px;
+  border: 1px solid var(--ai-border);
+  border-radius: 15px;
+  background: var(--ai-surface);
+  box-shadow: 0 4px 14px rgba(30, 65, 110, 0.045);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.medivault-mobile .mobile-ai-composer:focus-within {
+  border-color: rgba(8, 121, 201, 0.55);
+  box-shadow: 0 0 0 3px rgba(8, 121, 201, 0.07);
+}
+
+.medivault-mobile .mobile-ai-composer textarea {
+  flex: 1 1 0;
+  width: 0;
+  min-width: 0;
+  min-height: 40px;
+  max-height: 120px;
+  height: 40px;
+  display: block;
+  align-self: center;
+  margin: 0;
+  padding: 10px 0;
+  resize: none;
+  overflow-x: hidden;
+  overflow-y: auto;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ai-text);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 450;
+  line-height: 20px;
+  scrollbar-width: thin;
+}
+
+.medivault-mobile .mobile-ai-composer textarea::placeholder {
+  color: var(--ai-muted);
+  opacity: 0.85;
+}
+
+.medivault-mobile .mobile-ai-composer textarea:disabled {
+  opacity: 0.55;
+}
+
+.medivault-mobile .mobile-ai-mic,
+.medivault-mobile .mobile-ai-send {
+  position: relative;
+  flex: 0 0 40px;
+  width: 40px;
+  min-width: 40px;
+  max-width: 40px;
+  height: 40px;
+  min-height: 40px;
+  max-height: 40px;
+  display: grid;
+  place-items: center;
+  align-self: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 11px;
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.18s ease;
+}
+
+.medivault-mobile .mobile-ai-mic {
+  background: var(--ai-soft);
+  color: var(--ai-primary);
+}
+
+.medivault-mobile .mobile-ai-mic.is-listening {
+  background: rgba(220, 85, 85, 0.12);
+  color: #d94e57;
+  animation: mobile-ai-pulse 1.2s infinite;
+}
+
+.medivault-mobile .mobile-ai-send {
+  background: var(--ai-primary);
+  color: #ffffff;
+}
+
+.medivault-mobile .mobile-ai-send:disabled,
+.medivault-mobile .mobile-ai-mic:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.medivault-mobile .mobile-ai-send:active:not(:disabled),
+.medivault-mobile .mobile-ai-mic:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+/* Dark theme */
+
+.mobile-layout[data-theme="dark"] .mobile-ai {
+  --ai-bg: #050505;
+  --ai-surface: #111111;
+  --ai-soft: #1b2732;
+  --ai-text: #dce4ed;
+  --ai-heading: #f5f7fa;
+  --ai-muted: #929eac;
+  --ai-border: #292929;
+  --ai-primary: #58b2f5;
+  --ai-user: #126da9;
+  background: var(--ai-bg);
+  color: var(--ai-text);
+}
+
+.mobile-layout[data-theme="dark"] .mobile-ai-avatar {
+  border-color: #253b4c;
+  background: #142432;
+}
+
+.mobile-layout[data-theme="dark"] .mobile-ai-avatar-sparkle {
+  border-color: #050505;
+  background: #202020;
+}
+
+.mobile-layout[data-theme="dark"] .mobile-ai-new,
+.mobile-layout[data-theme="dark"] .mobile-ai-language,
+.mobile-layout[data-theme="dark"] .mobile-ai-language-menu {
+  background: #111111;
+}
+
+.mobile-layout[data-theme="dark"] .mobile-ai-suggestions button {
+  background: #171717;
+}
+
+.mobile-layout[data-theme="dark"] .mobile-ai-suggestions button:active {
+  background: #1b2732;
+}
+
+.mobile-layout[data-theme="dark"] .mobile-ai-user-time {
+  color: #a9c9df;
+}
+
+.mobile-layout[data-theme="dark"] .mobile-ai-error {
+  border-color: rgba(255, 115, 115, 0.2);
+  background: rgba(255, 100, 100, 0.08);
+  color: #ff9999;
+}
+
+.mobile-layout[data-theme="dark"] .mobile-ai-send {
+  color: #ffffff;
+}
+
+/* Small phones */
+
+@media (max-width: 360px) {
+  .medivault-mobile .mobile-ai {
+    padding-right: 11px;
+    padding-left: 11px;
+  }
+
+  .medivault-mobile .mobile-ai-header h1 {
+    font-size: 14px;
+  }
+
+  .medivault-mobile .mobile-ai-toolbar-note {
+    font-size: 8px;
+  }
+
+  .medivault-mobile .mobile-ai-welcome {
+    padding: 15px 12px;
+  }
+
+  .medivault-mobile .mobile-ai-welcome h2 {
+    font-size: 15px;
+  }
+
+  .medivault-mobile .mobile-ai-bubble {
+    padding: 10px 11px;
+    font-size: 11px;
+  }
+
+  .medivault-mobile .mobile-ai-message {
+    max-width: 97%;
+  }
+
+  .medivault-mobile .mobile-ai-composer {
+    gap: 5px;
+    padding-left: 10px;
+  }
+
+  .medivault-mobile .mobile-ai-mic,
+  .medivault-mobile .mobile-ai-send {
+    flex-basis: 36px;
+    width: 36px;
+    min-width: 36px;
+    max-width: 36px;
+    height: 36px;
+    min-height: 36px;
+    max-height: 36px;
+  }
+}
+
+/* Larger phones and tablets */
+
+@media (min-width: 600px) {
+  .medivault-mobile .mobile-ai {
+    padding: 20px 22px 12px;
+  }
+
+  .medivault-mobile .mobile-ai-header h1 {
+    font-size: 19px;
+  }
+
+  .medivault-mobile .mobile-ai-welcome {
+    padding: 22px;
+  }
+
+  .medivault-mobile .mobile-ai-welcome h2 {
+    font-size: 20px;
+  }
+
+  .medivault-mobile .mobile-ai-bubble {
+    font-size: 12.5px;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .medivault-mobile .mobile-ai *,
+  .medivault-mobile .mobile-ai *::before,
+  .medivault-mobile .mobile-ai *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =========================================
+   MEDIVAULT AI ASSISTANT
+   CAPPUCCINO THEME
+========================================= */
+
+.mobile-layout[data-theme="cappuccino"] .mobile-ai {
+  --ai-bg: #f5ebdd;
+  --ai-surface: #fffaf3;
+  --ai-soft: #efe1d1;
+  --ai-text: #594333;
+  --ai-heading: #3e2c23;
+  --ai-muted: #947b67;
+  --ai-border: #e6d5c2;
+  --ai-primary: #79543c;
+  --ai-user: #79543c;
+
+  background: var(--ai-bg);
+  color: var(--ai-text);
+}
+
+/* Header */
+
+.mobile-layout[data-theme="cappuccino"] .mobile-ai-header {
+  border-color: var(--ai-border);
+}
+
+.mobile-layout[data-theme="cappuccino"] .mobile-ai-avatar {
+  border-color: #e6d5c2;
+  background: linear-gradient(145deg, #eee0ce, #fff5e9);
+  color: #79543c;
+}
+
+.mobile-layout[data-theme="cappuccino"] .mobile-ai-avatar-sparkle {
+  border-color: var(--ai-bg);
+  background: #fffaf3;
+  color: #b58b68;
+}
+
+.mobile-layout[data-theme="cappuccino"] .mobile-ai-status-dot {
+  background: #758b5b;
+  box-shadow: 0 0 0 3px rgba(117, 139, 91, 0.12);
+}
+
+.mobile-layout[data-theme="cappuccino"] .mobile-ai-new {
+  background: var(--ai-surface);
+  border-color: var(--ai-border);
+  color: var(--ai-primary);
+}
+
+.mobile-layout[data-theme="cappuccino"] .mobile-ai-new:active {
+  background: var(--ai-soft);
+}
+
+/* Language toolbar */
+
+.mobile-layout[data-theme="cappuccino"] .mobile-ai-language {
+  background: var(--ai-surface);
+  border-color: var(--ai-border);
+  color: var(--ai-text);
+}
+
+.mobile-layout[data-theme="cappuccino"] .mobile-ai-language.is-open {
+  border-color: var(--ai-primary);
+}
+
+.mobile-layout[data-theme="cappuccino"] .mobile-ai-language-menu {
+  background: var(--ai-surface);
+  border-color: var(--ai-border);
+  box-shadow: 0 12px 32px rgba(91, 62, 40, 0.14);
+}
+
+.mobile-layout[data-theme="cappuccino"] .mobile-ai-language-menu > button {
+  color: var(--ai-text);
+}
+
+.mobile-layout[data-theme="cappuccino"] .mobile-ai-language-menu > button.selected {
+  background: var(--ai-soft);
+  color: var(--ai-primary);
+}
+
+/* Conversation scrollbar */
+
+.mobile-layout[data-theme="cappuccino"] .mobile-ai-conversation {
+  scrollbar-color: #c9ad91 transparent;
+}
+
+.mobile-layout[data-theme="cappuccino"] .mobile-ai-conversation::-webkit-scrollbar-thumb {
+  background: #c9ad91;
+}
+
+/* Welcome section */
+
+.mobile-layout[data-theme="cappuccino"] .mobile-ai-welcome {
+  background: var(--ai-surface);
+  border-color: var(--ai-border);
+  box-shadow: 0 4px 15px rgba(91, 62, 40, 0.035);
+}
+
+.mobile-layout[data-theme="cappuccino"] .mobile-ai-welcome-icon {
+  background: var(--ai-soft);
+  color: var(--ai-primary);
+}
+
+.mobile-layout[data-theme="cappuccino"] .mobile-ai-suggestions button {
+  background: #f8f0e5;
+  border-color: var(--ai-border);
+  color: var(--ai-text);
+}
+
+.mobile-layout[data-theme="cappuccino"] .mobile-ai-suggestions button:active {
+  background: #efe1d1;
+  border-color: #b58b68;
+}
+
+/* Message avatars */
+
+.mobile-layout[data-theme="cappuccino"] .mobile-ai-message-avatar {
+  background: var(--ai-soft);
+  border-color: var(--ai-border);
+  color: var(--ai-primary);
+}
+
+/* Chat messages */
+
+.mobile-layout[data-theme="cappuccino"] .mobile-ai-bubble {
+  background: var(--ai-surface);
+  border-color: var(--ai-border);
+  color: var(--ai-text);
+  box-shadow: 0 2px 8px rgba(91, 62, 40, 0.035);
+}
+
+.mobile-layout[data-theme="cappuccino"] .mobile-ai-message.user-message .mobile-ai-bubble {
+  background: var(--ai-user);
+  border-color: var(--ai-user);
+  color: #fffaf3;
+  box-shadow: 0 3px 9px rgba(91, 62, 40, 0.14);
+}
+
+.mobile-layout[data-theme="cappuccino"] .mobile-ai-read-button:active,
+.mobile-layout[data-theme="cappuccino"] .mobile-ai-read-button.is-speaking {
+  background: var(--ai-soft);
+  color: var(--ai-primary);
+}
+
+/* Typing indicator */
+
+.mobile-layout[data-theme="cappuccino"] .mobile-ai-typing-content {
+  background: var(--ai-surface);
+  border-color: var(--ai-border);
+  color: var(--ai-muted);
+}
+
+.mobile-layout[data-theme="cappuccino"] .mobile-ai-dots i {
+  background: var(--ai-primary);
+}
+
+/* Error message */
+
+.mobile-layout[data-theme="cappuccino"] .mobile-ai-error {
+  background: #f8eee5;
+  border-color: #ead3c3;
+  color: #a45f45;
+}
+
+/* Bottom disclaimer */
+
+.mobile-layout[data-theme="cappuccino"] .mobile-ai-bottom {
+  background: var(--ai-bg);
+  border-color: var(--ai-border);
+}
+
+/* Composer */
+
+.mobile-layout[data-theme="cappuccino"] .mobile-ai-composer {
+  background: var(--ai-surface);
+  border-color: var(--ai-border);
+  box-shadow: 0 4px 14px rgba(91, 62, 40, 0.055);
+}
+
+.mobile-layout[data-theme="cappuccino"] .mobile-ai-composer:focus-within {
+  border-color: #b58b68;
+  box-shadow: 0 0 0 3px rgba(181, 139, 104, 0.12);
+}
+
+.mobile-layout[data-theme="cappuccino"] .mobile-ai-composer textarea {
+  color: var(--ai-text);
+}
+
+.mobile-layout[data-theme="cappuccino"] .mobile-ai-composer textarea::placeholder {
+  color: var(--ai-muted);
+}
+
+.mobile-layout[data-theme="cappuccino"] .mobile-ai-mic {
+  background: var(--ai-soft);
+  color: var(--ai-primary);
+}
+
+.mobile-layout[data-theme="cappuccino"] .mobile-ai-send {
+  background: var(--ai-primary);
+  color: #fffaf3;
+}
+
+.mobile-layout[data-theme="cappuccino"] .mobile-ai-send:disabled,
+.mobile-layout[data-theme="cappuccino"] .mobile-ai-mic:disabled {
+  opacity: 0.4;
+}
+
+/* Preserve recording/error feedback colors */
+.mobile-layout[data-theme="cappuccino"] .mobile-ai-recording {
+  color: #b65c4c;
+}
+
+.mobile-layout[data-theme="cappuccino"] .mobile-ai-recording button {
+  border-color: rgba(182, 92, 76, 0.25);
+  color: #b65c4c;
+}

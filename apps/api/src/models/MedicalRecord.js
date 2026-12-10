@@ -8,13 +8,11 @@ const bodyRegionSchema = new mongoose.Schema(
       required: true,
       trim: true,
     },
-
     name: {
       type: String,
       required: true,
       trim: true,
     },
-
     layer: {
       type: String,
       enum: [
@@ -28,35 +26,58 @@ const bodyRegionSchema = new mongoose.Schema(
       ],
       required: true,
     },
-
     side: {
       type: String,
       enum: ["left", "right", "center", "both", "unknown"],
       default: "unknown",
     },
-
     matches: {
       type: [String],
       default: [],
     },
-
     status: {
       type: String,
       enum: ["affected", "uncertain", "resolved"],
       default: "uncertain",
     },
-
     confidence: {
       type: Number,
       min: 0,
       max: 1,
       default: null,
     },
-
     source: {
       type: String,
       enum: ["AI", "Manual"],
       default: "AI",
+    },
+  },
+  { _id: false }
+);
+
+const findingSchema = new mongoose.Schema(
+  {
+    title: {
+      type: String,
+      trim: true,
+      maxlength: 200,
+      required: true,
+    },
+    description: {
+      type: String,
+      trim: true,
+      maxlength: 2000,
+      required: true,
+    },
+    severity: {
+      type: String,
+      enum: ["low", "moderate", "high", "unknown"],
+      default: "unknown",
+    },
+    regionId: {
+      type: String,
+      default: "",
+      trim: true,
     },
   },
   { _id: false }
@@ -144,13 +165,26 @@ const medicalRecordSchema = new mongoose.Schema(
       required: true,
     },
 
-    // Anatomical regions identified from this medical report.
+    // AI-generated explanation of the uploaded report.
+    analysisSummary: {
+      type: String,
+      trim: true,
+      maxlength: 5000,
+      default: "",
+    },
+
+    // Individual findings extracted from the report.
+    findings: {
+      type: [findingSchema],
+      default: [],
+    },
+
+    // Anatomical regions identified in the report.
     bodyRegions: {
       type: [bodyRegionSchema],
       default: [],
     },
 
-    // Tracks the report-analysis process.
     analysisStatus: {
       type: String,
       enum: [

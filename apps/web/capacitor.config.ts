@@ -1,15 +1,18 @@
 
 import type { CapacitorConfig } from "@capacitor/cli";
 
+const allowDevelopmentHttp =
+  process.env.CAPACITOR_DEV_HTTP === "true";
+
 const config: CapacitorConfig = {
   appId: "com.medivault.app",
   appName: "MediVault",
   webDir: "dist",
-  android: {
-    allowMixedContent: true,
-  },
+  android: allowDevelopmentHttp
+    ? { allowMixedContent: true }
+    : {},
   server: {
-    cleartext: true,
+    ...(allowDevelopmentHttp ? { cleartext: true } : {}),
     androidScheme: "https",
   },
 };

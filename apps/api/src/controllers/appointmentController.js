@@ -5,6 +5,10 @@ import Appointment from "../models/Appointment.js";
 const validStatuses = ["Upcoming", "Completed", "Cancelled"];
 
 const validateAppointment = (data) => {
+  if (!data || typeof data !== "object") {
+    return "Invalid appointment payload.";
+  }
+
   const {
     doctorName,
     specialty,
@@ -17,12 +21,23 @@ const validateAppointment = (data) => {
   } = data;
 
   if (
-    !doctorName?.trim() ||
-    !hospital?.trim() ||
+    typeof doctorName !== "string" ||
+    typeof hospital !== "string" ||
+    typeof appointmentTime !== "string" ||
+    !doctorName.trim() ||
+    !hospital.trim() ||
     !appointmentDate ||
     !appointmentTime
   ) {
     return "Doctor name, hospital, date and time are required.";
+  }
+
+  if (
+    (specialty !== undefined && typeof specialty !== "string") ||
+    (contactNumber !== undefined && typeof contactNumber !== "string") ||
+    (reason !== undefined && typeof reason !== "string")
+  ) {
+    return "One or more optional fields have invalid format.";
   }
 
   if (

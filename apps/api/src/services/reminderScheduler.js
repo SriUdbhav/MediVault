@@ -1,13 +1,15 @@
 
 import cron from "node-cron";
+import mongoose from "mongoose";
 import { DateTime } from "luxon";
 
 import Medicine from "../models/Medicine.js";
 import Appointment from "../models/Appointment.js";
 import Notification from "../models/Notification.js";
 
-const APP_TIMEZONE =
-  process.env.APP_TIMEZONE || "Asia/Kolkata";
+function getAppTimezone() {
+  return process.env.APP_TIMEZONE?.trim() || "Asia/Kolkata";
+}
 
 let scheduledTask = null;
 
@@ -46,7 +48,7 @@ async function createReminder({
   }
 }
 
-async function checkMedicineReminders(now) {
+async function checkMedicineReminders(now, timezone) {
   const today = now.toISODate();
   const currentTime = now.toFormat("HH:mm");
 
@@ -87,13 +89,13 @@ async function checkMedicineReminders(now) {
       scheduledFor: DateTime.fromFormat(
         `${today} ${currentTime}`,
         "yyyy-MM-dd HH:mm",
-        { zone: APP_TIMEZONE }
+        { zone: timezone }
       ).toJSDate(),
     });
   }
 }
 
-async function checkAppointmentReminders(now) {
+async function checkAppointmentReminders(now, timezone) {
   const appointments = await Appointment.find({
     status: "Upcoming",
   }).lean();
@@ -115,7 +117,7 @@ async function checkAppointmentReminders(now) {
     const appointmentAt = DateTime.fromFormat(
       `${appointmentDate} ${appointment.appointmentTime}`,
       "yyyy-MM-dd HH:mm",
-      { zone: APP_TIMEZONE }
+      { zone: timezone }
     );
 
     if (!appointmentAt.isValid || appointmentAt <= now) continue;
@@ -150,11 +152,16 @@ async function checkAppointmentReminders(now) {
 }
 
 export async function runReminderChecks() {
-  const now = DateTime.now().setZone(APP_TIMEZONE);
+  if (mongoose.connection.readyState !== 1) {
+    return;
+  }
+
+  const timezone = getAppTimezone();
+  const now = DateTime.now().setZone(timezone);
 
   try {
-    await checkMedicineReminders(now);
-    await checkAppointmentReminders(now);
+    await checkMedicineReminders(now, timezone);
+    await checkAppointmentReminders(now, timezone);
   } catch (error) {
     console.error(
       "MediVault reminder scheduler error:",
@@ -166,8 +173,10 @@ export async function runReminderChecks() {
 export function startReminderScheduler() {
   if (scheduledTask) return;
 
+  const timezone = getAppTimezone();
+
   console.log(
-    `MediVault reminder scheduler started (${APP_TIMEZONE})`
+    `MediVault reminder scheduler started (${timezone})`
   );
 
   scheduledTask = cron.schedule(
@@ -176,10 +185,17 @@ export function startReminderScheduler() {
       runReminderChecks();
     },
     {
-      timezone: APP_TIMEZONE,
+      timezone,
     }
   );
 
   // Also check immediately when the backend starts.
   runReminderChecks();
+}
+
+export function stopReminderScheduler() {
+  if (!scheduledTask) return;
+
+  scheduledTask.stop();
+  scheduledTask = null;
 }

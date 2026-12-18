@@ -14,12 +14,28 @@ const generateToken = (userId) => {
 // REGISTER
 export const register = async (req, res) => {
   try {
-    const { fullName, username, email, password, preferredLanguage } = req.body;
+    const { fullName, username, email, password, preferredLanguage } = req.body || {};
 
-    if (!fullName || !username || !email || !password) {
+    if (
+      typeof fullName !== "string" ||
+      typeof username !== "string" ||
+      typeof email !== "string" ||
+      typeof password !== "string" ||
+      !fullName.trim() ||
+      !username.trim() ||
+      !email.trim() ||
+      !password
+    ) {
       return res.status(400).json({
         success: false,
         message: "Please fill all required fields"
+      });
+    }
+
+    if (fullName.trim().length > 100) {
+      return res.status(400).json({
+        success: false,
+        message: "Full name cannot exceed 100 characters"
       });
     }
 
@@ -32,6 +48,13 @@ export const register = async (req, res) => {
 
     const normalizedUsername = username.trim().toLowerCase();
     const normalizedEmail = email.trim().toLowerCase();
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
+      return res.status(400).json({
+        success: false,
+        message: "Please provide a valid email address"
+      });
+    }
 
     if (!/^[a-z0-9_]{3,30}$/.test(normalizedUsername)) {
       return res.status(400).json({
@@ -100,9 +123,14 @@ export const register = async (req, res) => {
 // LOGIN
 export const login = async (req, res) => {
   try {
-    const { email, password } = req.body;
+    const { email, password } = req.body || {};
 
-    if (!email || !password) {
+    if (
+      typeof email !== "string" ||
+      typeof password !== "string" ||
+      !email.trim() ||
+      !password
+    ) {
       return res.status(400).json({
         success: false,
         message: "Email and password are required"

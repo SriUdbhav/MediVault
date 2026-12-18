@@ -4,17 +4,7 @@ import MedicalRecord from "../models/MedicalRecord.js";
 import Medicine from "../models/Medicine.js";
 import Appointment from "../models/Appointment.js";
 import { generateAssistantReply } from "../services/aiService.js";
-
-import fs from "fs/promises";
-import path from "path";
-import { fileURLToPath } from "url";
-
-const currentDirectory = path.dirname(fileURLToPath(import.meta.url));
-
-const uploadDirectory = path.resolve(
-  currentDirectory,
-  "../../uploads/medical-records"
-);
+import { readRecordFile } from "../services/storageService.js";
 
 const supportedLanguages = ["en", "te", "hi"];
 
@@ -129,26 +119,17 @@ async function loadOneDocument(record) {
       return null;
     }
 
-    const safeFilename = path.basename(record.storedName);
-    const filePath = path.resolve(uploadDirectory, safeFilename);
+    const { buffer, size } = await readRecordFile(record.storedName);
 
-    if (!filePath.startsWith(uploadDirectory + path.sep)) {
+    if (size > MAX_FILE_SIZE) {
       return null;
     }
-
-    const stats = await fs.stat(filePath);
-
-    if (!stats.isFile() || stats.size > MAX_FILE_SIZE) {
-      return null;
-    }
-
-    const fileBuffer = await fs.readFile(filePath);
 
     return {
       title: record.title || "Medical document",
       category: record.category || "Unknown",
       mimeType: record.mimeType,
-      data: fileBuffer.toString("base64"),
+      data: buffer.toString("base64"),
     };
   } catch (error) {
     console.error("[MediVault AI] Document loading failed:", {

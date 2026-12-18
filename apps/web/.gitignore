@@ -12,6 +12,18 @@ dist
 dist-ssr
 *.local
 
+# Environment files can contain secrets; only the sanitized example is tracked.
+.env*
+!.env.example
+
+# Local Android signing material must never be committed.
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

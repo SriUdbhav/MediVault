@@ -14,10 +14,21 @@ const validFrequencies = [
 const validStatuses = ["Active", "Paused", "Completed"];
 
 const validateMedicine = (data) => {
-  if (!data.name?.trim()) return "Medicine name is required.";
-  if (!data.dosage?.trim()) return "Prescribed dosage is required.";
+  if (!data || typeof data !== "object") return "Invalid medicine payload.";
+  if (typeof data.name !== "string" || !data.name.trim()) {
+    return "Medicine name is required.";
+  }
+  if (typeof data.dosage !== "string" || !data.dosage.trim()) {
+    return "Prescribed dosage is required.";
+  }
   if (!validFrequencies.includes(data.frequency)) {
     return "Select a valid frequency.";
+  }
+  if (
+    typeof data.startDate !== "string" &&
+    !(data.startDate instanceof Date)
+  ) {
+    return "A valid start date is required.";
   }
   if (!data.startDate || Number.isNaN(Date.parse(data.startDate))) {
     return "A valid start date is required.";
@@ -28,6 +39,20 @@ const validateMedicine = (data) => {
 
   if (end && (Number.isNaN(end.getTime()) || end < start)) {
     return "End date cannot be earlier than start date.";
+  }
+
+  if (
+    data.instructions !== undefined &&
+    typeof data.instructions !== "string"
+  ) {
+    return "Instructions must be text.";
+  }
+
+  if (
+    data.prescribingDoctor !== undefined &&
+    typeof data.prescribingDoctor !== "string"
+  ) {
+    return "Prescribing doctor must be text.";
   }
 
   if (

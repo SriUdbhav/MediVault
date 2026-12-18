@@ -1,18 +1,14 @@
-
+import mongoose from "mongoose";
 import MedicalRecord from "../models/MedicalRecord.js";
 import { analyzeMedicalDocumentRegions } from "../services/aiService.js";
+import {
+  saveRecordFile,
+  readRecordFile,
+  deleteRecordFile,
+} from "../services/storageService.js";
 import { fileTypeFromBuffer } from "file-type";
 import { randomUUID } from "crypto";
 import path from "path";
-import fs from "fs/promises";
-import { fileURLToPath } from "url";
-
-const currentDirectory = path.dirname(fileURLToPath(import.meta.url));
-
-const uploadDirectory = path.resolve(
-  currentDirectory,
-  "../../uploads/medical-records"
-);
 
 const allowedExtensions = {
   "application/pdf": ".pdf",
@@ -29,6 +25,21 @@ const categories = [
   "Vaccination",
   "Other",
 ];
+
+const sanitizeOriginalName = (originalname) => {
+  const baseName = path.basename(String(originalname || "document"));
+  const cleaned = baseName
+    .replace(/[\r\n\x00-\x1f\x7f"]/g, "")
+    .trim()
+    .slice(0, 200);
+
+  return cleaned || "document";
+};
+
+const buildContentDisposition = (dispositionType, filename) => {
+  const safeAscii = filename.replace(/[^\x20-\x7e]/g, "_") || "document";
+  return `${dispositionType}; filename="${safeAscii}"; filename*=UTF-8''${encodeURIComponent(filename)}`;
+};
 
 const getOwnedRecord = (recordId, userId) => {
   return MedicalRecord.findOne({
@@ -49,7 +60,7 @@ const getSafeRecord = (record) => {
 
 // Upload a medical document and analyze its contents.
 export const uploadRecord = async (req, res) => {
-  let storedPath;
+  let savedFileName = null;
   let record;
 
   try {
@@ -67,12 +78,12 @@ export const uploadRecord = async (req, res) => {
       doctor = "",
       recordDate,
       description = "",
-    } = req.body;
+    } = req.body || {};
 
-    if (!title?.trim()) {
+    if (typeof title !== "string" || !title.trim() || title.trim().length > 150) {
       return res.status(400).json({
         success: false,
-        message: "Record title is required.",
+        message: "Record title is required and cannot exceed 150 characters.",
       });
     }
 
@@ -125,16 +136,14 @@ export const uploadRecord = async (req, res) => {
       });
     }
 
-    await fs.mkdir(uploadDirectory, { recursive: true });
-
     const storedName =
       `${randomUUID()}${allowedExtensions[detectedType.mime]}`;
 
-    storedPath = path.join(uploadDirectory, storedName);
-
-    await fs.writeFile(storedPath, req.file.buffer, {
-      flag: "wx",
+    await saveRecordFile({
+      storedName,
+      buffer: req.file.buffer,
     });
+    savedFileName = storedName;
 
     record = await MedicalRecord.create({
       user: req.user.userId,
@@ -144,7 +153,7 @@ export const uploadRecord = async (req, res) => {
       doctor: doctor.trim(),
       recordDate: parsedDate,
       description: description.trim(),
-      originalName: path.basename(req.file.originalname).slice(0, 200),
+      originalName: sanitizeOriginalName(req.file.originalname),
       storedName,
       mimeType: detectedType.mime,
       fileSize: req.file.size,
@@ -156,9 +165,7 @@ export const uploadRecord = async (req, res) => {
 
     // Analyze the document without making upload dependent on Gemini.
     try {
-      console.log("\n========== MEDIVAULT ANALYSIS STARTED ==========");
-      console.log("Record ID:", record._id);
-      console.log("Document:", record.originalName);
+      console.info(`[MediVault AI] Document analysis started for record ${record._id}`);
 
       const analysis = await analyzeMedicalDocumentRegions({
         data: req.file.buffer.toString("base64"),
@@ -176,19 +183,12 @@ export const uploadRecord = async (req, res) => {
 
       await record.save();
 
-      console.log("Analysis completed successfully.");
-      console.log("Summary:", record.analysisSummary);
-      console.log("Findings:", JSON.stringify(record.findings, null, 2));
-      console.log("Body regions:", JSON.stringify(record.bodyRegions, null, 2));
-      console.log("================================================\n");
+      console.info(`[MediVault AI] Document analysis completed for record ${record._id}`);
     } catch (analysisError) {
-      console.error("\n========== GEMINI ANALYSIS ERROR ==========");
-      console.error("Error name:", analysisError?.name);
-      console.error("Error message:", analysisError?.message);
-      console.error("Error code:", analysisError?.code);
-      console.error("Error cause:", analysisError?.cause);
-      console.error("Full error:", analysisError);
-      console.error("============================================\n");
+      console.error(
+        `[MediVault AI] Document analysis failed for record ${record._id}:`,
+        analysisError?.message || "Unknown error"
+      );
 
       record.analysisStatus = "failed";
       record.analysisUpdatedAt = new Date();
@@ -196,7 +196,7 @@ export const uploadRecord = async (req, res) => {
       await record.save().catch((saveError) => {
         console.error(
           "Unable to save analysis failure status:",
-          saveError
+          saveError?.message || "Unknown error"
         );
       });
     }
@@ -207,11 +207,11 @@ export const uploadRecord = async (req, res) => {
       record: getSafeRecord(record),
     });
   } catch (error) {
-    if (!record && storedPath) {
-      await fs.unlink(storedPath).catch(() => {});
+    if (!record && savedFileName) {
+      await deleteRecordFile(savedFileName).catch(() => {});
     }
 
-    console.error("Medical record upload error:", error);
+    console.error("Medical record upload error:", error?.message || "Unknown error");
 
     return res.status(500).json({
       success: false,
@@ -236,7 +236,7 @@ export const getRecords = async (req, res) => {
       records,
     });
   } catch (error) {
-    console.error("Get records error:", error);
+    console.error("Get records error:", error?.message || "Unknown error");
 
     return res.status(500).json({
       success: false,
@@ -248,6 +248,13 @@ export const getRecords = async (req, res) => {
 // Open a record in the browser.
 export const viewRecordFile = async (req, res) => {
   try {
+    if (!mongoose.isValidObjectId(req.params.id)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid medical record ID.",
+      });
+    }
+
     const record = await getOwnedRecord(
       req.params.id,
       req.user.userId
@@ -260,26 +267,29 @@ export const viewRecordFile = async (req, res) => {
       });
     }
 
-    const filePath = path.join(uploadDirectory, record.storedName);
+    let fileData;
+    try {
+      fileData = await readRecordFile(record.storedName);
+    } catch {
+      return res.status(404).json({
+        success: false,
+        message: "Medical document file is unavailable.",
+      });
+    }
+
+    const safeName = sanitizeOriginalName(record.originalName);
 
     res.setHeader("Content-Type", record.mimeType);
     res.setHeader(
       "Content-Disposition",
-      `inline; filename*=UTF-8''${encodeURIComponent(record.originalName)}`
+      buildContentDisposition("inline", safeName)
     );
     res.setHeader("X-Content-Type-Options", "nosniff");
     res.setHeader("Cache-Control", "private, no-store");
 
-    return res.sendFile(filePath, (error) => {
-      if (error && !res.headersSent) {
-        res.status(404).json({
-          success: false,
-          message: "Medical document file is unavailable.",
-        });
-      }
-    });
+    return res.status(200).send(fileData.buffer);
   } catch (error) {
-    console.error("View record error:", error);
+    console.error("View record error:", error?.message || "Unknown error");
 
     return res.status(500).json({
       success: false,
@@ -291,6 +301,13 @@ export const viewRecordFile = async (req, res) => {
 // Download a record.
 export const downloadRecordFile = async (req, res) => {
   try {
+    if (!mongoose.isValidObjectId(req.params.id)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid medical record ID.",
+      });
+    }
+
     const record = await getOwnedRecord(
       req.params.id,
       req.user.userId
@@ -303,21 +320,29 @@ export const downloadRecordFile = async (req, res) => {
       });
     }
 
-    const filePath = path.join(uploadDirectory, record.storedName);
+    let fileData;
+    try {
+      fileData = await readRecordFile(record.storedName);
+    } catch {
+      return res.status(404).json({
+        success: false,
+        message: "Medical document file is unavailable.",
+      });
+    }
 
+    const safeName = sanitizeOriginalName(record.originalName);
+
+    res.setHeader("Content-Type", record.mimeType);
+    res.setHeader(
+      "Content-Disposition",
+      buildContentDisposition("attachment", safeName)
+    );
     res.setHeader("Cache-Control", "private, no-store");
     res.setHeader("X-Content-Type-Options", "nosniff");
 
-    return res.download(filePath, record.originalName, (error) => {
-      if (error && !res.headersSent) {
-        res.status(404).json({
-          success: false,
-          message: "Medical document file is unavailable.",
-        });
-      }
-    });
+    return res.status(200).send(fileData.buffer);
   } catch (error) {
-    console.error("Download record error:", error);
+    console.error("Download record error:", error?.message || "Unknown error");
 
     return res.status(500).json({
       success: false,
@@ -329,6 +354,13 @@ export const downloadRecordFile = async (req, res) => {
 // Delete a record and its private file.
 export const deleteRecord = async (req, res) => {
   try {
+    if (!mongoose.isValidObjectId(req.params.id)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid medical record ID.",
+      });
+    }
+
     const record = await getOwnedRecord(
       req.params.id,
       req.user.userId
@@ -341,16 +373,19 @@ export const deleteRecord = async (req, res) => {
       });
     }
 
-    const filePath = path.join(uploadDirectory, record.storedName);
+    const storedName = record.storedName;
 
     await MedicalRecord.deleteOne({
       _id: record._id,
       user: req.user.userId,
     });
 
-    await fs.unlink(filePath).catch((error) => {
+    await deleteRecordFile(storedName).catch((error) => {
       if (error.code !== "ENOENT") {
-        console.error("Record file deletion error:", error);
+        console.error(
+          "Record file deletion error:",
+          error?.message || "Unknown error"
+        );
       }
     });
 
@@ -359,7 +394,7 @@ export const deleteRecord = async (req, res) => {
       message: "Medical record deleted successfully.",
     });
   } catch (error) {
-    console.error("Delete record error:", error);
+    console.error("Delete record error:", error?.message || "Unknown error");
 
     return res.status(500).json({
       success: false,

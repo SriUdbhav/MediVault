@@ -1,5 +1,6 @@
 
 import jwt from "jsonwebtoken";
+import mongoose from "mongoose";
 
 const authMiddleware = (req, res, next) => {
   try {
@@ -18,8 +19,15 @@ const authMiddleware = (req, res, next) => {
 
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
+    if (!decoded?.userId || !mongoose.isValidObjectId(decoded.userId)) {
+      return res.status(401).json({
+        success: false,
+        message: "Invalid or expired authentication token"
+      });
+    }
+
     req.user = {
-      userId: decoded.userId
+      userId: String(decoded.userId)
     };
 
     next();
